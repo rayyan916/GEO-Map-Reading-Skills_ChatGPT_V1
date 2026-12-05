@@ -1,105 +1,228 @@
 <!doctype html>
 <!--
-地理科地圖閱讀技巧｜課堂與自學使用說明
-1. 把本檔儲存為 index.html，以 Safari、Chrome、Edge 或 Firefox 直接開啟。無需登入或安裝。
-2. 頂部切換繁體中文／English。選擇模組，再選「概念教學」或「互動練習」。
-   ① 慣用符號：選圖幅與類別，看圖例和易混淆符號，進行配對。
-   ② 格網座標：練習先東後北，選四位或六位，拖曳透明小格網量尺。
-   ③ 地圖比例尺：拖動厘米尺，轉換三種比例尺，判斷錯誤成因。
-   ④ 量度距離：拖動、旋轉紙條，在起點及各折點做記號，再把紙條移到厘米尺作換算。
-   ⑤ 辨別方向：由 A 連至 B，在 A 放十字方向線，再放量角器，把 0° 對準正北。
-   ⑥ 計算面積：逐格循環標記完整、不完整及空白，核對後按三個計算步驟輸入面積。
-   ⑦ 等高線與地勢：選地勢預設、檢視 3D、調整垂直誇大率，或描繪與分析 A–B 橫切面。
-3. 建議活動流程（約 35 分鐘）：5 分鐘用教師模式引入圖例及比例；8 分鐘示範一個工具；
-   15 分鐘學生分組練習及重試；7 分鐘投影揭曉答案，請學生解說量度或判斷依據。
-   教師模式可揭曉／隱藏答案、轉黑白、重設場景、調速與播放示範。重新開啟會開始新課堂。
-4. iPad Safari：用單指拖動工具／旋轉地形，雙指只在地圖或 3D 場景內平移／縮放。
-   在畫布以外上下滑動頁面。小螢幕可收合工具或轉成橫向觀看。3D 預設 128×128，
-   可切換 256×256；低效能裝置可用 128×128。WebGL 不可用時，改用等高線和橫切面。
-5. 虛擬厘米是畫布中的模型單位，與實體螢幕的像素密度無關。練習圖為教學示意。
-   教材依據：牛津《高中活學地理：地理技能》中、英文教師版 GS-2 至 GS-39、GS-72。
-   圖例依據：地政總署測繪處 HM20C 及 HP5CL。SVG 為教學重繪。內嵌 Three.js（MIT）。
+地理科地圖閱讀技巧
+直接以瀏覽器開啟本檔，毋須安裝或登入。首頁可拖動 A、B 或使用位置滑桿；等高線與橫切面使用同一份示意地形數據。
+按「開始學習」由第一課開始，或在「七項技能」選課。每課先操作示例，再按「練習」自行實作及重試。切換中英文時保留當前練習。
+鍵盤使用者可用 Tab 進入可操作畫布，方向鍵移動準星，Enter 選取，空白鍵開始／完成拖動，Shift 加方向鍵微調。可使用標準表單控制替代首頁及地勢課的拖動。
+地形課可調整剖線位置、垂直誇大率及視線。WebGL 不可用時可使用等高線與橫切面。
+教材依據：牛津《高中活學地理：地理技能》中英文版。香港圖例參照地政總署測繪處 HM20C 及 HP5CL。教材示意圖非作導航用途。
 -->
 <html lang="zh-Hant-HK">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#123c33">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfbf9">
 <title>地理科地圖閱讀技巧</title>
 <style>
-:root{color-scheme:light;--paper:#f4f2e8;--white:#fffdf7;--ink:#1c322b;--muted:#52635a;--line:#d9ded0;--green:#174e3f;--lime:#d4e7a8;--soil:#8e572e;--water:#22748d;--orange:#a65226;--shadow:0 10px 32px #2341330e}
-*{box-sizing:border-box}
-html,body{margin:0;overscroll-behavior:none}
-body{font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink)}
-button,input,select{font:inherit;color:inherit}
-button,select,input:not([type=range]),summary{min-height:44px}
-button{min-width:44px;border:1px solid var(--line);border-radius:8px;background:var(--white);padding:8px 13px;font-weight:680;cursor:pointer;line-height:1.25}
-button:hover{border-color:var(--green);background:#edf1e3}button:disabled{opacity:.48;cursor:default}
-button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}
-button[aria-pressed=true]:hover,.primary:hover{background:#24624f}
+:root{color-scheme:light;--bg:#fbfbf9;--paper:#f3f4f2;--white:#fff;--ink:#172624;--muted:#54615e;--line:#dde3df;--blue:#065fcb;--dark:#163b3b;--green:#316750;--focus:#1474d1;--shadow:0 12px 37px #132f2410;--pad:clamp(16px,4.7vw,72px);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Inter","PingFang HK","Microsoft JhengHei","Noto Sans CJK TC",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid #387fa8;outline-offset:2px}
-select,input:not([type=range]){background:#fffdf9;border:1px solid #abbab0;padding:7px 9px;border-radius:7px;width:100%;min-width:0}
-input[type=range]{accent-color:var(--green);width:100%;height:44px;margin:0;touch-action:none}
-a{color:var(--green);text-underline-offset:3px}
-h1,h2,h3,p,dl{margin:0}h2{line-height:1.22}h3{line-height:1.3;font-size:1.08rem}small{font-size:.86rem}
-.top{background:#123c33;color:#fffdf7;border-bottom:3px solid #9fba75}
-.topInner,.shell{max-width:1516px;margin:auto;padding-inline:clamp(12px,3.1vw,50px)}
-.topInner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:82px;padding-block:11px}
-.brand,.topControls,.row,.seg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.brand{flex-wrap:nowrap;gap:13px}.brand h1{font-size:clamp(1.12rem,2.1vw,1.65rem);line-height:1.18;letter-spacing:.025em}.brand p{font-size:.82rem;color:#d1e3d2;margin-top:4px}
-.brand svg{flex:none;width:46px;height:46px;padding:6px;border:1px solid #6b947e;border-radius:10px;background:#2a5446;color:#dfedb5}
-.topControls{justify-content:flex-end}.topControls button,.topControls select{width:auto;background:#21493f;color:#fffdf7;border-color:#5a7b6e;max-width:210px}.topControls button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
-.shell{padding-bottom:36px}
-.nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:17px 0 22px}
-.nav button{display:flex;align-items:center;gap:8px;text-align:left;min-height:59px;font-size:.87rem;padding:7px 9px}
-.nav b{color:#5c6d54;font:700 .77rem ui-monospace,monospace;letter-spacing:.04em}.nav [aria-pressed=true] b{color:#d8edac}
-.moduleHead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}.moduleHead h2{font-size:clamp(1.55rem,3.4vw,2.64rem);letter-spacing:-.035em}.moduleHead p{color:var(--muted);margin-top:5px;font-size:.92rem}.seg{flex-wrap:nowrap;background:#e4e9db;border:1px solid var(--line);padding:4px;border-radius:11px}.seg button{white-space:nowrap;border-color:transparent}
-.games{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}.games:empty,.teacher:empty{display:none}
-.teacher{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:9px 12px;background:#e2ead7;border:1px solid #b8c8ad;border-radius:10px;margin-bottom:12px}.teacher label{display:flex;align-items:center;gap:8px}.teacher input{width:110px}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,330px);gap:15px;align-items:start}
-.card{background:var(--white);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden}
-.cardHead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:8px 15px;border-bottom:1px solid var(--line)}
-.cardHead span{color:var(--muted);font-size:.78rem;font-weight:680}
-.canvas{position:relative;background:#eff0e4;overflow:hidden;overscroll-behavior:none;touch-action:none}
+html{scroll-behavior:smooth;overscroll-behavior-y:none}
+body{margin:0;color:var(--ink);background:var(--bg);line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+button,input:not([type=range]),select,summary{min-height:44px}
+button{min-width:44px;padding:8px 14px;border:1px solid var(--line);border-radius:11px;background:var(--white);font-weight:655;line-height:1.32;cursor:pointer}
+button:hover{background:#edf1ee;border-color:#bacbc3}button:disabled{opacity:.55;cursor:default}
+.primary{border:1px solid var(--blue);background:var(--blue);color:white}
+.primary:hover{background:#004eaa;border-color:#004eaa}
+button[aria-pressed=true]:not(.linkButton):not(.heroMode button){background:var(--dark);border-color:var(--dark);color:white}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{line-height:1.13}
+select,input:not([type=range]){padding:7px 10px;border:1px solid #b5c3bb;border-radius:9px;background:white;width:100%;min-width:0}
+input[type=range]{accent-color:var(--blue);width:100%;height:44px;margin:0;touch-action:pan-y}
+.content{width:min(100%,1500px);margin-inline:auto;padding-inline:var(--pad)}
+.top{background:#fbfbf9;position:sticky;top:0;z-index:10;border-bottom:1px solid #e3e8e4}
+.topInner{min-height:63px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{border:0;background:transparent;display:flex;align-items:center;text-align:left;gap:9px;padding:4px 0;font-weight:745;font-size:.96rem;line-height:1.25}
+.brand:hover{background:transparent;color:var(--blue)}
+.brand svg{height:30px;width:30px;flex:none;color:var(--dark)}
+.topControls{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.linkButton{background:transparent;border-color:transparent;color:var(--ink);white-space:nowrap;font-size:.88rem}
+.linkButton:hover,.linkButton[aria-pressed=true]{color:var(--blue);background:#eff4f5;border-color:transparent}
+.language{border-radius:999px;white-space:nowrap;padding-inline:14px;font-size:.86rem}
+.visuallyHidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip{position:absolute;left:-10000px}
+.skip:focus{left:10px;top:6px;z-index:20;background:white;padding:8px 14px}
+.hero{padding-block:clamp(46px,6vw,92px) 57px;text-align:center}
+.hero h1{font-size:clamp(2.6rem,6.6vw,6.15rem);font-weight:790;letter-spacing:-.061em;line-height:1.035}
+.hero p{margin:16px auto 0;color:var(--muted);max-width:665px;font-size:clamp(1rem,1.9vw,1.35rem);text-wrap:balance}
+.hero .primary{margin-top:22px;border-radius:999px;padding:11px 26px;min-height:48px}
+.lab{margin-top:clamp(38px,5vw,63px);text-align:left;background:white;border:1px solid #dce5e0;border-radius:26px;overflow:hidden;box-shadow:0 18px 58px #213c331a}
+.labGrid{display:grid;grid-template-columns:1.62fr 1fr}
+.heroMap{background:#12444a;position:relative;min-width:0;aspect-ratio:1.8}
+.heroMap canvas,.heroMap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.heroMap svg{touch-action:none;user-select:none;-webkit-user-select:none}
+.heroMap svg text{stroke:#172f33;stroke-width:3px;fill:#fffdf2;font-family:inherit}
+.heroMap [data-end]{cursor:grab}
+.heroMap [data-end]:active{cursor:grabbing}
+.heroMapBadge{position:absolute;top:14px;left:15px;pointer-events:none;color:#fafff7;background:#173634e6;padding:6px 10px;border-radius:8px;font-size:clamp(.65rem,1.15vw,.83rem)}
+.labProfile{min-width:0;padding:clamp(13px,2.4vw,27px);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.labProfile h2{font-size:clamp(1.15rem,2.3vw,2rem);letter-spacing:-.035em}
+.labProfile p{font-size:.89rem;line-height:1.45;margin:0;text-wrap:pretty}
+.labProfile svg{display:block;width:100%;height:auto}
+.labStats{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:9px;border-top:1px solid var(--line)}
+.labStats dt{font-size:.75rem;color:var(--muted);line-height:1.28}
+.labStats dd{font-weight:750;font-size:.99rem;font-variant-numeric:tabular-nums;margin-top:3px}
+.labBar{border-top:1px solid var(--line);padding:11px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.labBar p{color:var(--muted);font-size:.88rem;margin:0;text-align:left}
+.labBar button{padding-inline:13px;font-size:.83rem}
+.labSlider{flex:1;display:grid;grid-template-columns:auto minmax(70px,155px);align-items:center;gap:9px;justify-content:end;font-size:.83rem;color:var(--muted);font-weight:630;min-width:180px}
+.curriculum{background:#f0f2ef;padding-block:clamp(45px,6vw,88px);scroll-margin-top:62px}
+.sectionHead{display:flex;justify-content:space-between;gap:14px;align-items:end;margin-bottom:24px}
+.sectionHead h2{font-size:clamp(2rem,4.55vw,4rem);font-weight:785;letter-spacing:-.057em}
+.sectionHead p{color:var(--muted);font-size:.97rem}
+.lessonCards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}
+.lessonCard{grid-column:span 4;min-height:245px;border:1px solid #e0e6e1;background:white;border-radius:21px;padding:19px;text-align:left;display:flex;flex-direction:column;align-items:stretch;overflow:hidden;transition:box-shadow .16s ease,transform .16s ease;gap:6px}
+.lessonCard:hover{background:white;border-color:#bfd2c8;box-shadow:var(--shadow);transform:translateY(-2px)}
+@media(min-width:881px){
+ .lessonCard:last-child{grid-column:span 12;min-height:188px;display:grid;grid-template-columns:1fr 1.38fr;grid-template-areas:"num img" "title img" "question img" "action img";align-content:center;column-gap:23px}
+ .lessonCard:last-child .lessonNumber{grid-area:num}.lessonCard:last-child h3{grid-area:title}.lessonCard:last-child p{grid-area:question;min-height:0}.lessonCard:last-child svg{grid-area:img;height:145px;margin:0}.lessonCard:last-child .enterLesson{grid-area:action;margin:0}
+}
+.lessonCard .lessonNumber{display:block;font-variant-numeric:tabular-nums;color:#496259;font-size:.75rem;font-weight:740}
+.lessonCard h3{font-size:clamp(1.12rem,2vw,1.48rem);letter-spacing:-.035em}
+.lessonCard p{color:var(--muted);font-size:.88rem;min-height:2.55em;line-height:1.3}
+.lessonCard svg{display:block;width:100%;height:114px;margin:5px 0 0;border-radius:11px}
+.lessonCard .enterLesson{margin-top:auto;display:inline-flex;color:var(--blue);font-weight:650;font-size:.83rem;padding-top:3px}
+.homeFoot,.sources{padding-block:24px;color:var(--muted);font-size:.85rem;display:flex;gap:8px 17px;flex-wrap:wrap}
+.lesson{padding-block:clamp(20px,4vw,53px) 22px}
+.lessonIntro{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,250px);gap:22px;align-items:end;margin-bottom:21px}
+.eyebrow{font-size:.82rem;color:#436055;font-weight:750;margin:0 0 6px}
+.lessonIntro h1{font-size:clamp(2rem,5.75vw,4.8rem);letter-spacing:-.064em;font-weight:790}
+.lessonIntro p:last-child{color:var(--muted);margin:10px 0 0;max-width:780px;font-size:clamp(1rem,1.8vw,1.23rem)}
+.field{display:grid;gap:4px;font-size:.875rem;line-height:1.3;font-weight:650}
+.quickField{align-self:end}
+.lessonBar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:16px}
+.row,.seg{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.seg{background:#e8eeea;border:1px solid #e0e8e2;padding:4px;border-radius:999px;flex-wrap:nowrap}
+.seg button{border:0;border-radius:999px;white-space:nowrap}
+.quietControls{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.games,.teacher{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}
+.games:empty,.teacher:empty{display:none}
+.teacher{align-items:center;background:#edf2ed;border:1px solid var(--line);border-radius:14px;padding:10px}
+.teacher label{display:flex;align-items:center;gap:7px;font-size:.87rem}
+.teacher input{width:93px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,340px);gap:17px;align-items:start}
+.card{background:white;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.cardHead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.cardHead h2,.cardHead h3{font-size:1.03rem;font-weight:730}
+.cardHead span{color:var(--muted);font-size:.78rem;font-weight:645;text-align:right}
+.side{display:grid;gap:13px}.side>section{order:-1}.mobileTools:empty{display:none}
+.pad{padding:14px 16px}
+.pad>*+*{margin-top:10px}
+.infoTitle{font-size:.83rem;color:#436055;font-weight:730}
+.copy{color:var(--muted);font-size:.9rem}
+.prompt{font-size:1.14rem;font-weight:740;line-height:1.32}
+.step{font-size:.91rem;line-height:1.52;border-left:3px solid #9eb69b;padding-left:9px}
+.form{display:grid;gap:9px}
+.form:empty{display:none}
+.readout,.feedback,.answer{padding:8px 10px;background:#edf3ee;border-radius:9px;font-size:.88rem;white-space:pre-line;overflow-wrap:anywhere}
+.readout:empty,.feedback:empty,.answer:empty{display:none}
+.feedback[data-kind=bad]{background:#faf0e6;color:#783814}
+.feedback[data-kind=good]{background:#e3f1e4;color:#214f35}
+.answer{background:#f9f0d7}
+.canvas{position:relative;background:#eff1e9;overflow:hidden;overscroll-behavior:none;touch-action:none}
 .canvas svg{display:block;width:100%;height:auto;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
-svg text{font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;paint-order:stroke;stroke:#fffdf4;stroke-width:2.7px;stroke-linejoin:round;fill:#22352d;pointer-events:none}
-svg [data-drag]{cursor:grab;touch-action:none}svg [data-tap]{cursor:crosshair;touch-action:none}svg [data-drag]:active{cursor:grabbing}
-.mapSplit{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.mapSplit>div{min-width:0}
-.mapSplit h3{padding:8px 13px;background:#fffdf7;font-size:.9rem}
-#view{min-width:0}.stage3{position:relative;height:clamp(225px,35vw,435px);background:#e2e9dc;touch-action:none;overscroll-behavior:none}.mapSplit .stage3{height:auto;aspect-ratio:64/37;min-height:235px}.stage3 canvas{width:100%;height:100%;display:block;touch-action:none}.stage3 .fallback{height:100%;display:grid;place-content:center;text-align:center;padding:18px;gap:12px;background:#e2ebdf}.stage3 .orbitNote{position:absolute;bottom:8px;left:8px;background:#fffdf4e9;border-radius:5px;padding:4px 8px;font-size:.78rem;pointer-events:none}
-.side{display:grid;gap:13px}.side>section{order:-1}.mobileTask{display:none}.pad{padding:13px 15px}.pad>*+*{margin-top:10px}.copy{color:var(--muted);font-size:.91rem}.prompt{font-size:1.03rem;font-weight:730}.step{border-left:3px solid #abbd85;padding-left:9px}.form{display:grid;gap:9px}.field{display:grid;gap:2px;font-size:.88rem;font-weight:650}.readout,.feedback,.answer{padding:8px 10px;background:#eaf0e2;border-radius:7px;font-size:.87rem;white-space:pre-line;overflow-wrap:anywhere}.readout:empty,.feedback:empty,.answer:empty{display:none}.feedback[data-kind=bad]{background:#f7e8d9;color:#743716}.feedback[data-kind=good]{background:#deeedc;color:#245331}.answer{background:#f3ebc9}.legend{border-top:1px solid var(--line)}summary{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:680;padding:8px 15px;list-style:none}summary::before{content:'+';color:var(--green);font:700 1.2rem ui-monospace,monospace}details[open]>summary::before{content:'−'}summary::-webkit-details-marker{display:none}.legend .row{padding:0 14px 12px;gap:6px 16px;font-size:.85rem}.key{display:inline-flex;align-items:center;gap:5px}.swatch{display:inline-block;border:1px solid #566758;border-radius:3px;width:15px;height:12px}
-.notes{margin-top:15px;padding:16px;display:grid;gap:10px}.notes p{font-size:.94rem}.notes ol{margin:0;padding-inline-start:24px}.notes li+li{margin-top:6px}
-.symbolList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:7px;padding:12px;background:#f0f0e7}.symbolTile{display:flex;align-items:center;gap:8px;padding:7px 9px;background:#fffdf7;border:1px solid #dae0d2;border-radius:7px;font-size:.86rem;min-height:48px}.symbolTile svg{width:62px;height:34px;flex:none}.symbolTile span{overflow-wrap:anywhere}.sources{font-size:.83rem;color:var(--muted);padding-block:15px;display:flex;flex-wrap:wrap;gap:6px 14px}
-dialog{background:var(--white);border:1px solid var(--line);border-radius:15px;color:var(--ink);max-width:min(620px,92vw);max-height:85vh;overflow:auto;padding:20px}dialog::backdrop{background:#122c26a0}dialog p,dialog ol{margin-top:10px}dialog li+li{margin-top:6px}
-body.mono{--paper:#f2f2ef}body.mono :is(.top,.moduleHead,.nav,.games,.teacher,.workspace>section,.side>section,#toolsPanel,.notes,.sources,dialog){filter:grayscale(1) contrast(1.16)}.skip{position:absolute;left:-10000px}.skip:focus{left:12px;top:8px;z-index:10;background:white;padding:8px}
-@media(max-width:1080px){.nav{grid-template-columns:repeat(4,minmax(0,1fr))}.nav button{min-height:46px}}
-@media(max-width:900px){.workspace{grid-template-columns:1fr}.side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.topInner{gap:8px}.topControls{gap:4px}.topControls select{max-width:145px}}
-@media(max-width:630px){.topInner{flex-direction:column;align-items:stretch}.topControls{justify-content:flex-start;gap:5px}.topControls button,.topControls select{padding-inline:8px;font-size:.83rem}.topControls select{max-width:124px}.brand svg{width:39px;height:39px}.nav{display:none}.shell{padding-top:13px}.moduleHead{align-items:flex-start;flex-direction:column;margin-bottom:12px}.moduleHead h2{font-size:1.6rem}.side,.mapSplit{grid-template-columns:1fr}.cardHead{padding-inline:11px}.games button{padding-inline:8px;font-size:.83rem}.notes{padding:12px}.stage3{height:260px}.mobileTask:not(:empty){display:block;padding:9px 12px;background:#eef0e2;font-weight:680;border-bottom:1px solid var(--line)}body.practising #prompt{display:none}.shell{padding-bottom:90px}#toolsPanel{position:fixed;z-index:5;bottom:0;left:0;right:0;max-height:60dvh;overflow:auto;overscroll-behavior:contain;border-radius:13px 13px 0 0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -5px 20px #173c3320}#toolsPanel summary{background:#eff2e7;position:sticky;top:0;z-index:1}}
-@media print{#toolsPanel{position:static;max-height:none}.topControls,.nav,.seg,.games,.teacher,.form button,.sources,.skip{display:none}body{filter:grayscale(1) contrast(1.15);background:white}.workspace{display:block}.card{break-inside:avoid;box-shadow:none;margin-bottom:8px}.top{background:white;color:black}.brand p{color:black}}
+svg text{font-family:inherit;paint-order:stroke;stroke:#fffdf4;stroke-width:2.5px;stroke-linejoin:round;fill:#23382e;pointer-events:none}
+svg [data-drag]{cursor:grab;touch-action:none}
+svg [data-drag]:active{cursor:grabbing}
+svg [data-tap]{cursor:crosshair;touch-action:none}
+svg[data-map]:focus-visible{outline-offset:-3px}
+.svgCursor{pointer-events:none}
+.mapSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line)}
+.mapSplit>div{min-width:0;background:#f2f4ee}
+.mapSplit h3{padding:10px 12px;font-size:.87rem;line-height:1.24;background:white}
+.stage3{position:relative;height:clamp(235px,32vw,435px);background:#e2e9dc;touch-action:none;overscroll-behavior:none}
+.mapSplit .stage3{height:auto;aspect-ratio:64/37;min-height:215px}
+.stage3 canvas{width:100%;height:100%;display:block;touch-action:none}
+.stage3 .fallback{height:100%;display:grid;place-content:center;text-align:center;padding:18px;gap:12px;background:#e2ebdf}
+.orbitNote{position:absolute;bottom:8px;left:8px;background:#fffdf4f4;border-radius:7px;padding:5px 8px;font-size:.76rem;pointer-events:none}
+.legend{border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:685;padding:7px 15px;list-style:none}
+summary::before{content:'+';color:var(--green);font:700 1.1rem ui-monospace,monospace}
+details[open]>summary::before{content:'−'}
+summary::-webkit-details-marker{display:none}
+.legend .row{padding:0 14px 12px;gap:6px 15px;font-size:.84rem}
+.key{display:inline-flex;align-items:center;gap:5px}
+.swatch{display:inline-block;border:1px solid #566758;border-radius:2px;width:14px;height:11px}
+.notes{margin-top:16px;padding:14px 18px}
+.notes h3{font-size:1.15rem;margin:4px 0 11px}
+.notes ol{margin:0;padding-inline-start:24px}
+.notes li+li{margin-top:7px}
+.notes details{margin-top:12px;border-top:1px solid var(--line)}
+.notes details summary{padding-inline:0}
+.symbolList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:7px;padding:12px;background:#f0f3ed}
+.symbolTile{display:flex;align-items:center;gap:7px;padding:6px 8px;background:#fff;border:1px solid #dce3da;border-radius:9px;font-size:.85rem;min-height:46px}
+.symbolTile svg{width:58px;height:34px;flex:none}
+.symbolTile span{overflow-wrap:anywhere}
+.compareStrip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px;border-top:1px solid var(--line)}
+.pairSigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.pairSigns .symbolTile{min-height:55px}.compareStrip h3{font-size:.84rem;margin-bottom:6px}
+.lessonNext{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:15px}
+.mobileTask{display:none}
+dialog{background:white;border:1px solid var(--line);border-radius:18px;color:var(--ink);max-width:min(610px,92vw);max-height:85vh;overflow:auto;padding:20px;box-shadow:var(--shadow)}
+dialog::backdrop{background:#152c28a8}
+dialog p,dialog ol{margin-top:10px}
+dialog li+li{margin-top:6px}
+body.mono{--bg:#f4f4f4}
+body.mono :is(.lab,.lessonIntro,.teacher,.workspace,.notes,dialog){filter:grayscale(1) contrast(1.13)}
+@media(max-width:980px){.workspace{grid-template-columns:minmax(0,1fr) minmax(235px,280px)}.cardHead{padding-inline:10px}.pad{padding-inline:12px}}
+@media(max-width:880px){.workspace{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:1fr 1fr;align-items:start}.lessonCards{grid-template-columns:repeat(2,minmax(0,1fr))}.lessonCard,.lessonCard:last-child{grid-column:span 1}}
+@media(max-width:610px){
+ .topInner{min-height:56px}.brand{font-size:.77rem;gap:4px}.brand svg{width:23px;height:23px}.topControls{gap:1px}.linkButton{padding-inline:7px;font-size:.75rem}.language{padding-inline:8px;font-size:.75rem}
+ .hero{padding-block:35px 32px}.hero p{margin-top:10px}.hero .primary{margin-top:16px}
+ .lab{margin-top:29px;border-radius:19px}.labGrid{grid-template-columns:1fr}.labProfile{padding:12px 14px;gap:5px}.labProfile svg{max-height:185px}.labBar{padding:6px 12px;gap:3px}.labSlider{justify-content:start;grid-template-columns:auto minmax(65px,1fr)}.heroMapBadge{top:8px;left:8px}
+ .sectionHead{display:block}.sectionHead p{margin-top:4px}.lessonCards{gap:8px}.lessonCard{padding:12px;min-height:188px;border-radius:15px}.lessonCard svg{height:85px}.lessonCard p{font-size:.8rem}
+ .lessonIntro{display:block;margin-bottom:13px}.lessonIntro h1{font-size:clamp(1.95rem,7.8vw,2.9rem)}.quickField{margin-top:10px;grid-template-columns:auto minmax(0,1fr);align-items:center}
+ .lessonBar{gap:6px;margin-bottom:8px}.lessonBar button,.games button{font-size:.84rem;padding-inline:9px}.quietControls{justify-content:flex-start}.workspace,.side,.mapSplit{grid-template-columns:1fr;gap:9px}
+ .mapSplit{gap:1px}.mobileTask:not(:empty){display:block;font-weight:710;background:#eff3ef;padding:8px 12px;line-height:1.35}#prompt{display:none}.stage3{height:252px}.mobileTools .card{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:#f7f9f6}.mobileTools .pad{padding-bottom:13px}.pairSigns{grid-template-columns:1fr}
+ .legend .row{gap:4px 9px}.toolNear{scroll-margin-top:63px}.lessonNext{justify-content:space-between}.notes{padding-inline:13px}
+}
+@media(max-width:360px){.topInner{flex-wrap:wrap;gap:0}.topControls{width:100%;justify-content:space-between}.lessonCards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{.top,.lessonBar,.games,.teacher,.lessonNext,.form button,.skip{display:none!important}.workspace{display:block}.card{break-inside:avoid;box-shadow:none;margin-bottom:8px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main" id="skip"></a>
-<header class="top"><div class="topInner">
-<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M4 30C2 22 11 20 13 13S25 3 31 7 39 17 35 23 33 33 24 35 7 36 4 30Zm7-3c-1-5 6-8 7-12s8-7 12-3 2 9 0 12-2 6-8 7-11 0-11-4Zm7-2c0-3 4-3 5-7s7-3 6 1-3 8-7 8-4-1-4-2Z"/><circle cx="25" cy="19" r="2" fill="currentColor"/></svg><div><h1 id="title"></h1><p id="location"></p></div></div>
-<div class="topControls"><select id="jump"></select><button id="language">繁 / EN</button><button id="teacherToggle"></button><button id="help"></button></div>
+<header class="top"><div class="content topInner">
+<button type="button" class="brand" data-do="home"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M4.6 25.2C1 17.1 8.5 15 11.6 9.5c2-3.6 2.8-6.3 8-6.3 5.6 0 5.7 5.4 9 8.7 2.8 2.8 4.4 4.2 4.4 8.8 0 7.8-5.8 10.8-12 11.9-5.7 1-13.6-.7-16.4-7.4Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" d="M10.1 22.8c-2-4.1 2.8-5.1 5.1-9.2 1.2-2 2.5-4.5 4.9-3.8 2.5.7 2.4 3.5 4.7 5.7 1.5 1.5 2.6 2.7 2.6 5.4 0 4-3.9 6.1-7.6 6.1-3.8 0-7.8-.9-9.7-4.2Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" d="M15.9 21c-1.1-2 2.2-2.7 3.3-5.2 1.2 2.2 3.5 3.1 3.2 5.2-.4 2.2-5.1 2.8-6.5 0Z"/></svg><span id="title"></span></button>
+<nav id="topNav" class="topControls"><button class="linkButton" data-do="catalogue" id="catalogueButton"></button><button class="language" id="language">繁 / EN</button></nav>
 </div></header>
-<div class="shell">
-<nav class="nav" id="nav"></nav>
 <main id="main" tabindex="-1">
-<section class="moduleHead"><div><h2 id="moduleTitle"></h2><p id="moduleDesc"></p></div><div class="seg" id="modes"></div></section>
-<div class="games" id="games"></div><div class="teacher" id="teacher"></div>
-<div class="workspace">
-<section class="card"><div class="cardHead"><h3 id="viewTitle"></h3><span id="viewTag"></span></div><div id="mobileTask" class="mobileTask"></div><div id="view"></div><details class="legend" id="legend" open><summary></summary><div class="row"></div></details></section>
-<aside class="side">
-<details class="card" id="toolsPanel" open><summary></summary><div class="pad" id="tools"></div></details>
-<section class="card pad" aria-labelledby="infoTitle"><h3 id="infoTitle"></h3><p id="progress" class="copy"></p><div class="prompt" id="prompt"></div><p class="copy step" id="steps"></p><div class="readout" id="readout" aria-live="polite"></div><form class="form" id="form"></form><div id="hintBox" class="readout" hidden></div><div id="answerBox" class="answer"></div><div id="feedback" class="feedback" role="status"></div></section>
-</aside>
+<div id="home">
+ <section class="content hero">
+  <h1 id="heroTitle"></h1><p id="heroLead"></p><button class="primary" data-do="startLesson" id="heroStart"></button>
+  <div class="lab" id="heroLab">
+   <div class="labGrid">
+    <div class="heroMap"><canvas width="970" height="539" id="heroRaster" aria-hidden="true"></canvas><svg id="heroOverlay" viewBox="0 0 720 400" aria-labelledby="heroMapHint"></svg><span id="heroMapBadge" class="heroMapBadge"></span></div>
+    <div class="labProfile"><h2 id="heroProfileTitle"></h2><p id="heroMapHint"></p><svg id="heroProfile" viewBox="0 0 390 216" role="img"></svg>
+     <dl class="labStats"><div><dt id="heroLengthLabel"></dt><dd id="heroLength"></dd></div><div><dt id="heroHighLabel"></dt><dd id="heroHigh"></dd></div></dl>
+    </div>
+   </div>
+   <div class="labBar"><label class="labSlider" for="heroShift"><span id="heroShiftLabel"></span><input id="heroShift" type="range" min="-55" max="55" value="0"></label><button type="button" data-do="heroReset" id="heroReset"></button><p id="heroLegend"></p></div>
+  </div>
+ </section>
+ <section class="curriculum" id="catalogue"><div class="content">
+  <div class="sectionHead"><h2 id="catalogueTitle" tabindex="-1"></h2><p id="catalogueLead"></p></div><div class="lessonCards" id="lessonCards"></div>
+ </div></section>
+ <footer class="content homeFoot" id="homeFoot"></footer>
 </div>
-<section class="notes card" id="notes"></section><footer class="sources" id="sources"></footer>
-</main></div>
-<dialog id="dialog"><h2 id="dialogTitle"></h2><div id="dialogBody"></div><form method="dialog"><button class="primary" id="closeHelp"></button></form></dialog>
+<div class="content lesson" id="lesson" hidden>
+ <section class="lessonIntro"><div><p class="eyebrow" id="location"></p><h1 id="moduleTitle" tabindex="-1"></h1><p id="moduleDesc"></p></div>
+  <label class="field quickField"><span id="jumpLabel"></span><select id="jump"></select></label>
+ </section>
+ <div class="lessonBar"><div class="seg" id="modes"></div><div class="quietControls"><button id="teacherToggle" class="linkButton"></button><button id="help" class="linkButton"></button></div></div>
+ <div class="games" id="games"></div><div class="teacher" id="teacher"></div>
+ <div class="workspace">
+  <section class="card"><div class="cardHead"><h2 id="viewTitle"></h2><span id="viewTag"></span></div><div id="mobileTask" class="mobileTask"></div><div id="mobileTools" class="mobileTools"></div><div id="view"></div><details class="legend" id="legend" open><summary></summary><div class="row"></div></details></section>
+  <aside class="side">
+   <details class="card toolNear" id="toolsPanel" open><summary></summary><div class="pad" id="tools"></div></details>
+   <section class="card pad" aria-labelledby="infoTitle"><h2 class="infoTitle" id="infoTitle"></h2><p id="progress" class="copy"></p><div class="prompt" id="prompt"></div><p class="copy step" id="steps"></p><div class="readout" id="readout"></div><form class="form" id="form"></form><div id="hintBox" class="readout" hidden></div><div id="answerBox" class="answer"></div><div id="feedback" class="feedback" role="status"></div></section>
+  </aside>
+ </div>
+ <section class="notes card" id="notes"></section><div id="lessonNext" class="lessonNext"></div><footer class="sources" id="sources"></footer>
+</div>
+</main>
 <script>
 /*!
 MIT License
@@ -133,7 +256,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 // 雙語字串、共用狀態與工具。每個模組回傳畫面、工具、提示及判分所需資料。
 const I18N={
  title:['地理科地圖閱讀技巧','Geography Map Reading Skills'], nav:['選擇模組','Choose module'],
- learn:['概念教學','Learn'],practice:['互動練習','Practice & Game'],teacher:['教師模式','Teacher mode'],
+ learn:['操作示例','Explore'],practice:['練習','Practise'],teacher:['教師模式','Teacher mode'],
  help:['使用說明','Help'],close:['關閉','Close'],tools:['工具與設定','Tools & settings'],legend:['圖例','Legend'],
  info:['學習與回饋','Task & feedback'],tips:['解題步驟','Solution steps'],scenario:['練習地圖','Practice map'],
  reveal:['顯示答案','Show answers'],hide:['隱藏答案','Hide answers'],mono:['黑白模式','Monochrome'],
@@ -163,7 +286,7 @@ const MODULES=[
  [['面積','Area'],['計算面積','Calculating Area'],['以小方格覆蓋不規則地物，估算其實際面積。','Estimate the ground area of an irregular feature using a square grid.'],[['方格法','Grid-square method']]],
  [['等高線與地勢','Contours & Relief'],['等高線、橫切面與地勢','Contour Lines, Cross Sections & Relief'],['對照等高線、坡度與剖面，探索地勢和兩地的互見度。','Compare contours, gradients and profiles to explore relief and intervisibility.'],[['橫切面繪製','Plot a cross section'],['等高線分析器','Live contour analyser'],['地勢形貌挑戰','Relief drawing challenge']]]
 ];
-const S={lang:0,mod:0,mode:0,game:0,teacher:false,reveal:false,mono:false,speed:1,states:new Map(),scores:Array.from({length:7},()=>[0,0]),serial:0};
+const S={page:'home',lang:0,mod:0,mode:0,game:0,teacher:false,reveal:false,mono:false,speed:1,states:new Map(),scores:Array.from({length:7},()=>[0,0]),serial:0};
 const $=id=>document.getElementById(id);
 const tr=(zh,en)=>S.lang?en:zh;
 const t=k=>I18N[k][S.lang];
@@ -188,7 +311,10 @@ const label=(x,y,v,size=17,anchor='middle',extra='')=>`<text x="${x}" y="${y}" t
 const points=p=>p.map(v=>v.map(n=>+n.toFixed(2)).join(',')).join(' ');
 const poly=(p,extra='')=>`<polyline points="${points(p)}" ${extra}/>`;
 const polygon=(p,extra='')=>`<polygon points="${points(p)}" ${extra}/>`;
-const mapSVG=(id,body,aria,w=760,h=420)=>`<div class="canvas"><svg id="${id}" data-map="${id}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(aria)}">${body}</svg></div>`;
+const mapSVG=(id,body,aria,w=760,h=420)=>{
+ const useKeys=/data-(?:drag|tap)=/.test(body);
+ return `<div class="canvas"><svg id="${id}" data-map="${id}" viewBox="0 0 ${w} ${h}" ${useKeys?'tabindex="0" role="application"':'role="img"'} aria-label="${esc(aria)}" ${useKeys?'aria-describedby="keyInstructions"':''}>${body}</svg></div>`;
+};
 const gridPaper=(w,h,unit=32)=>`<defs><pattern id="paper${w}x${h}" width="${unit}" height="${unit}" patternUnits="userSpaceOnUse">${path('M'+unit+' 0H0V'+unit,'fill="none" stroke="#d2d8c9" stroke-width="1"')}</pattern></defs>${rect(0,0,w,h,'fill="#f7f6ec"')}${rect(0,0,w,h,'fill="url(#paper'+w+'x'+h+')"')}`;
 const north=(x=708,y=60)=>label(x,y-18,t('north'),18)+path(`M${x} ${y-9}l-10 30 10-7 10 7Z`,'fill="#174e3f" stroke="#f8faf0" stroke-width="2"');
 const dot=(p,txt,colour='#174e3f')=>circle(...p,6,`fill="${colour}" stroke="white" stroke-width="2"`)+label(p[0],p[1]-13,txt,19);
@@ -229,7 +355,21 @@ function fresh(retry=false){
  render();
 }
 function selectPage(mod,mode=0,game=0){
- stopDemo();S.mod=mod;S.mode=mode;S.game=game;render();
+ const entering=S.page!=='lesson'||mod!==S.mod;
+ stopDemo();cancelKeyboardDrag();
+ S.page='lesson';S.mod=mod;S.mode=mode;S.game=game;render();
+ if(entering){
+  window.scrollTo({top:0,behavior:'instant'});
+  $('moduleTitle').focus({preventScroll:true});
+ }
+}
+function goHome(catalogue=false){
+ stopDemo();cancelKeyboardDrag();
+ S.page='home';render();
+ if(catalogue){
+  $('catalogueTitle').focus({preventScroll:true});
+  $('catalogue').scrollIntoView();
+ }else window.scrollTo({top:0,behavior:'instant'});
 }
 function grade(ok,zh,en){
  if(!q.trial){S.scores[S.mod][1]++;q.trial=true;}
@@ -248,22 +388,34 @@ function updateFeedback(){
 }
 function render(){
  cancelAnimationFrame(frame);frame=0;
- q=getState();active=controllers[S.mod];
- const d=active.describe();
- const mod=MODULES[S.mod], mode=S.mode?tx(mod[3][S.game]):t('learn');
+ const focused=document.activeElement;
+ const token=focused?.id?'#'+CSS.escape(focused.id):
+  focused?.dataset.do?'[data-do="'+CSS.escape(focused.dataset.do)+'"]':
+  focused?.name?'[name="'+CSS.escape(focused.name)+'"]':'';
  document.documentElement.lang=S.lang?'en-HK':'zh-Hant-HK';
  document.title=t('title');
  $('skip').textContent=t('keyboard');
  $('title').textContent=t('title');
- $('location').textContent=tr(`模組 ${S.mod+1} · ${mode}`,`Module ${S.mod+1} · ${mode}`);
- $('jump').setAttribute('aria-label',t('nav'));
- $('jump').innerHTML=MODULES.map((x,i)=>`<option value="${i}" ${S.mod===i?'selected':''}>${i+1} · ${esc(tx(x[0]))}</option>`).join('');
- $('nav').setAttribute('aria-label',t('nav'));
- $('nav').innerHTML=MODULES.map((x,i)=>`<button data-do="mod${i}" aria-pressed="${S.mod===i}"><b>${String(i+1).padStart(2,'0')}</b>${esc(tx(x[0]))}</button>`).join('');
+ $('catalogueButton').textContent=tr('七項技能','Lessons');
+ $('topNav').setAttribute('aria-label',tr('主要導覽','Main navigation'));
  $('language').setAttribute('aria-label',tr('切換至英文','Switch to Traditional Chinese'));
+ const home=S.page==='home';
+ $('home').hidden=!home;$('lesson').hidden=home;
+ if(home){
+  if($('threeStage'))Terrain3D.dispose();
+  $('view').replaceChildren();renderHome();
+  return;
+ }
+ q=getState();active=controllers[S.mod];
+ const d=active.describe();
+ const mod=MODULES[S.mod];
+ $('location').textContent=tr(`第 ${S.mod+1} 課，共 7 課`,`Lesson ${S.mod+1} of 7`);
+ $('jumpLabel').textContent=tr('前往課堂','Go to lesson');
+ $('jump').innerHTML=MODULES.map((x,i)=>`<option value="${i}" ${S.mod===i?'selected':''}>${i+1} · ${esc(tx(x[0]))}</option>`).join('');
+ $('keyInstructions').textContent=tr('方向鍵移動準星，Enter 選取，空白鍵開始或完成拖動。按住 Shift 微調。','Use arrow keys to move the crosshair, Enter to select, and Space to pick up or drop. Hold Shift for fine movement.');
  $('teacherToggle').textContent=t('teacher');$('teacherToggle').setAttribute('aria-pressed',String(S.teacher));
  $('help').textContent=t('help');
- $('moduleTitle').textContent=tx(mod[1]);$('moduleDesc').textContent=tx(mod[2]);
+ $('moduleTitle').textContent=tx(mod[1]);$('moduleDesc').textContent=tx(QUESTIONS[S.mod]);
  $('modes').innerHTML=btn('learn',t('learn'),!S.mode)+btn('practice',t('practice'),!!S.mode);
  $('games').innerHTML=S.mode&&mod[3].length>1?mod[3].map((x,i)=>btn('game'+i,tx(x),S.game===i)).join(''):'';
  $('teacher').innerHTML=S.teacher?btn('answer',show()?t('hide'):t('reveal'),show())+btn('mono',t('mono'),S.mono)+btn('reset',t('reset'))+
@@ -277,9 +429,9 @@ function render(){
  $('legend').querySelector('summary').textContent=t('legend');
  $('legend').hidden=!d.legend;
  $('legend').querySelector('.row').innerHTML=d.legend||'';
- $('infoTitle').textContent=t('info');
+ $('infoTitle').textContent=S.mode?tr('試一試','Try it'):tr('跟着示例做','Explore the example');
  $('prompt').textContent=d.prompt||'';
- $('mobileTask').textContent=S.mode?d.prompt||'':'';
+ $('mobileTask').textContent=d.prompt||'';
  document.body.classList.toggle('practising',!!S.mode);
  $('steps').textContent=d.steps||'';$('steps').hidden=!d.steps;
  $('form').innerHTML=(d.form||'')+(d.canSubmit?submitBtn():'')+
@@ -287,10 +439,14 @@ function render(){
  $('hintBox').hidden=!q.hint||!d.hint;$('hintBox').textContent=q.hint?d.hint||'':'';
  $('answerBox').textContent=show()?d.answer||'':'';
  $('notes').hidden=!d.notes;$('notes').innerHTML=d.notes||'';
- $('sources').innerHTML=`<span>${tr('教材依據：牛津《高中活學地理：地理技能》GS-2–39、GS-72','Textbook: Oxford Senior Secondary Exploring Geography, Geographical Skills, GS-2–39, GS-72')}</span>
- <a target="_blank" rel="noopener" href="https://www.landsd.gov.hk/doc/en/mapping/paper-map/legend/HM20C_Legend.pdf">${tr('地政總署','Lands Department')} HM20C</a>
- <a target="_blank" rel="noopener" href="https://www.landsd.gov.hk/doc/en/mapping/paper-map/legend/HP5C_Legend.pdf">HP5CL</a>`;
+ $('sources').innerHTML=sourcesHTML();
+ $('lessonNext').innerHTML=(S.mod?btn('mod'+(S.mod-1),tr('上一課 · ','Previous · ')+tx(MODULES[S.mod-1][0])):'')+
+  (S.mod<6?btn('mod'+(S.mod+1),tr('下一課 · ','Next · ')+tx(MODULES[S.mod+1][0])):btn('catalogue',tr('返回七項技能','Back to all lessons')));
  updateFeedback();updateScene(true);
+ if(token&&!focused.isConnected){
+  const next=$('lesson').querySelector(token);
+  if(next&&!next.disabled&&!next.closest('[hidden]'))next.focus({preventScroll:true});
+ }
 }
 function updateScene(full=false){
  const d=active.describe();
@@ -319,15 +475,17 @@ function updateScene(full=false){
  }else{if(previous)Terrain3D.dispose();host.innerHTML=html;}
  $('readout').textContent=d.readout||'';
  if($('threeStage'))Terrain3D.update(active.terrain());
+ updateKeyCursor(document.activeElement);
 }
 function repaint(){
  if(!frame)frame=requestAnimationFrame(()=>{frame=0;updateScene();});
 }
 const helpBody=()=>`<h2>${t('help')}</h2>
- <ol><li>${tr('先選模組，再選「概念教學」或「互動練習」。每題均可看解題提示、重試或換題。','Choose a module, then Learn or Practice & Game. Open the solution steps, retry, or move to the next question.')}</li>
+ <ol><li>${tr('先選一課，再操作示例或進入練習。每題可看解題提示、重試或換題。','Choose a lesson and explore its example or try a practice task. Open the solution steps, retry, or move to the next question.')}</li>
  <li>${tr('單指或滑鼠拖動工具。地圖可雙指平移、縮放，或用滑鼠滾輪縮放。對畫布連點兩次可恢復比例。','Drag tools with one finger or a mouse. Pan and zoom maps with two fingers, or zoom with the mouse wheel. Double-tap a canvas to restore its scale.')}</li>
  <li>${tr('iPad 或手機可收合工具。頁面在畫布外滑動。3D 可單指旋轉、雙指縮放。','Collapse the tools on an iPad or phone. Scroll outside the canvas. In 3D, drag with one finger to rotate and pinch to zoom.')}</li>
  <li>${tr('教師模式可先藏答案再揭曉，切換黑白、重設作答及調整示範速度。','Teacher mode can hide or reveal answers, switch to monochrome, reset a task and control demonstration speed.')}</li></ol>
+ <p>${$('keyInstructions').textContent}</p>
  <p>${tr('虛擬直尺的厘米依畫布比例校準。列印前請選黑白模式。','The virtual ruler uses centimetres calibrated to the drawing. Choose monochrome before printing.')}</p>
  <form method="dialog"><button class="primary">${t('close')}</button></form>`;
 let demoRun=null;
@@ -433,8 +591,15 @@ function pointerUp(e){
  }
  active.tap?.(m.tap||m.kind,p,m.svg.id);
 }
-document.body.insertAdjacentHTML('beforeend','<dialog id="helpDialog"></dialog>');
-if(matchMedia('(max-width: 630px)').matches)$('toolsPanel').open=false;
+document.body.insertAdjacentHTML('beforeend','<p id="keyInstructions" class="visuallyHidden"></p><dialog id="helpDialog"></dialog>');
+const toolsMedia=matchMedia('(max-width: 610px)');
+function placeTools(event){
+ const tools=$('toolsPanel');
+ if(event.matches){$('mobileTools').append(tools);tools.open=false;}
+ else{document.querySelector('.side').prepend(tools);tools.open=true;}
+}
+placeTools(toolsMedia);
+toolsMedia.addEventListener('change',placeTools);
 $('jump').addEventListener('change',e=>selectPage(+e.target.value));
 $('language').onclick=()=>{S.lang=1-S.lang;render();if($('helpDialog').open)$('helpDialog').innerHTML=helpBody();};
 $('teacherToggle').onclick=()=>{S.teacher=!S.teacher;if(!S.teacher){S.reveal=false;S.mono=false;stopDemo();}render();};
@@ -442,6 +607,9 @@ $('help').onclick=()=>{$('helpDialog').innerHTML=helpBody();$('helpDialog').show
 $('form').addEventListener('submit',e=>{e.preventDefault();active.submit?.();});
 document.body.addEventListener('click',e=>{
  const id=e.target.closest('[data-do]')?.dataset.do;if(!id)return;
+ if(id==='home'||id==='catalogue'){goHome(id==='catalogue');return;}
+ if(id==='startLesson'){selectPage(0);return;}
+ if(id==='heroReset'){resetHero();return;}
  if(/^mod[0-6]$/.test(id)){selectPage(+id.at(-1));return;}
  if(/^game[0-2]$/.test(id)){selectPage(S.mod,1,+id.at(-1));return;}
  switch(id){
@@ -477,9 +645,61 @@ $('view').addEventListener('wheel',e=>{
  e.preventDefault();
  zoomAt(svg,coord(svg,e.clientX,e.clientY,false),(q.zoom?.[svg.id]?.s??1)*Math.exp(-e.deltaY*.0015));
 },{passive:false});
-for(const evt of ['gesturestart','gesturechange','gestureend'])document.addEventListener(evt,e=>e.preventDefault(),{passive:false});
-document.addEventListener('dblclick',e=>{e.preventDefault();const svg=e.target.closest('svg[data-map]');if(svg){if(q.zoom)delete q.zoom[svg.id];svg.querySelector('[data-content]')?.removeAttribute('transform');}},{passive:false});
-document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
+for(const evt of ['gesturestart','gesturechange','gestureend'])document.addEventListener(evt,e=>{if(e.target instanceof Element&&e.target.closest('.canvas,.stage3,.heroMap'))e.preventDefault();},{passive:false});
+document.addEventListener('dblclick',e=>{const svg=e.target.closest('svg[data-map]');if(svg){e.preventDefault();if(q.zoom)delete q.zoom[svg.id];svg.querySelector('[data-content]')?.removeAttribute('transform');}},{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.target instanceof Element&&e.target.closest('.canvas,.stage3,.heroMap'))e.preventDefault();},{passive:false});
+
+// 鍵盤準星沿用滑鼠的座標和操作。空白鍵可拾起工具或開始畫線。
+let keyboardDrag=null;
+function cancelKeyboardDrag(){
+ if(keyboardDrag)active?.cancelDrag?.();
+ keyboardDrag=null;
+}
+function cursorPos(svg){
+ q.keyboard??={};
+ const {width:w,height:h}=svg.viewBox.baseVal;
+ return q.keyboard[svg.id]??[w/2,h/2];
+}
+function updateKeyCursor(svg){
+ if(!svg?.matches?.('[data-map][tabindex="0"]')||!q)return;
+ const [x,y]=cursorPos(svg);
+ svg.querySelector('.svgCursor')?.remove();
+ svg.insertAdjacentHTML('beforeend',`<g class="svgCursor" aria-hidden="true">${circle(x,y,8,'fill="none" stroke="#fff" stroke-width="4"')}${circle(x,y,8,'fill="none" stroke="#135faa" stroke-width="2"')}${line(x-13,y,x+13,y,'stroke="#135faa" stroke-width="1.6"')}${line(x,y-13,x,y+13,'stroke="#135faa" stroke-width="1.6"')}</g>`);
+}
+function keyTarget(svg,xy){
+ const p=svg.createSVGPoint(),matrix=svg.getScreenCTM();
+ p.x=xy[0];p.y=xy[1];
+ const point=p.matrixTransform(matrix);
+ const z=q.zoom?.[svg.id];
+ const mapPoint=z?[(xy[0]-z.x)/z.s,(xy[1]-z.y)/z.s]:xy;
+ const target=document.elementFromPoint(point.x,point.y);
+ const onMap=target?.closest('[data-map]')===svg;
+ return {p:mapPoint,k:onMap?target.closest('[data-drag]')?.dataset.drag:null,tap:onMap?target.closest('[data-tap]')?.dataset.tap:null};
+}
+$('view').addEventListener('focusin',e=>updateKeyCursor(e.target));
+$('view').addEventListener('focusout',e=>{e.target.querySelector?.('.svgCursor')?.remove();cancelKeyboardDrag();});
+$('view').addEventListener('keydown',e=>{
+ const svg=e.target.closest('[data-map][tabindex="0"]');if(!svg||!q)return;
+ const at=cursorPos(svg),{width:w,height:h}=svg.viewBox.baseVal;
+ const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+ if(dir){
+  e.preventDefault();const step=e.shiftKey?2:11;
+  const xy=[clamp(at[0]+step*dir[0],8,w-8),clamp(at[1]+step*dir[1],8,h-8)];
+  q.keyboard[svg.id]=xy;updateKeyCursor(svg);
+  if(keyboardDrag){const {p}=keyTarget(svg,xy);active.drag?.(keyboardDrag.k,'move',p,keyboardDrag.from,svg.id,keyboardDrag.hold);}
+  return;
+ }
+ if(e.key==='Escape'){cancelKeyboardDrag();return;}
+ if(e.key!==' '&&e.key!=='Enter')return;
+ e.preventDefault();
+ const {p,k,tap}=keyTarget(svg,at);
+ if(keyboardDrag){
+  const drag=keyboardDrag;keyboardDrag=null;
+  active.drag?.(drag.k,'end',p,drag.from,svg.id,drag.hold);
+ }else if(e.key===' '&&k){
+  keyboardDrag={k,from:p,hold:active.drag?.(k,'start',p,p,svg.id)};
+ }else active.tap?.(tap||k,p,svg.id);
+});
 
 // 模組一：按兩個圖幅系列重繪常用圖例。點符號內的中、英縮寫採用畫面語言。
 const CATS=[['全部','All'],['鐵路與道路','Railways & roads'],['建築物與交通','Buildings & transport'],['地形與水文','Landforms & water'],['高程資料','Elevation data'],['其他設施與地物','Other facilities & features']];
@@ -598,12 +818,24 @@ const signsCtl={
  },
  scene(){
   if(S.mode){
-   const body=gridPaper(760,330,30)+rect(280,82,200,165,'rx="18" fill="#fffdf6" stroke="#a6baaa" stroke-width="2"')+iconAt(q.target,q.series,380,165,2.25)+
-    label(380,283,show()?signName(q.target):tr('選出相符的地物','Choose the matching feature'),21);
+   const ring='fill="none" stroke="#226b57" stroke-width="2.3"';
+   const body=gridPaper(760,330,30)+
+    path('M0 237Q170 210 284 243T760 250V330H0Z','fill="#c9e6e8" stroke="#5996a4" stroke-width="1.7"')+
+    path('M0 104Q180 91 259 123T515 111L760 126','fill="none" stroke="#aa8050" stroke-width="12"')+
+    path('M0 104Q180 91 259 123T515 111L760 126','fill="none" stroke="#f3cb92" stroke-width="8"')+
+    [[96,146,34,19],[158,141,25,24],[254,164,29,25],[352,146,21,31],[448,155,33,23],[548,158,26,32]].map(z=>rect(...z,'fill="#c9c7bc" stroke="#888c80"')).join('')+
+    circle(330,151,35,'fill="#fffdf3" stroke="#24795c" stroke-width="2.3"')+iconAt(q.target,q.series,330,151,.9)+
+    line(361,169,431,211,'stroke="#226b57" stroke-width="2.2" stroke-dasharray="6 4"')+
+    rect(427,188,194,108,'rx="13" fill="#fffdf5" stroke="#7ea091" stroke-width="2.3"')+iconAt(q.target,q.series,522,241,1.87)+
+    (show()?label(522,278,signName(q.target),16):'')+north(697,63);
    return wrapMap('symbolQuiz',body,t('choice'),760,330);
   }
   const sw=q.series===2&&(!q.cat||q.cat===4)?`<div class="row pad">${swatches(tintColours.map((c,i)=>[c,i===0?tr('海','Sea'):i===1?tr('陸地 <100 米','Land <100 m'):(i-1)*100+(i===10?'+':'')+' '+t('meter')]))}</div>`:'';
-  return atlas(q.series)+`<div class="symbolList">${keysOf(q.series,q.cat).map(k=>symbolTile(k,q.series)).join('')}</div>${sw}`;
+  const pairs=[['hospital','clinic'],['park','sports']].map(([a,b])=>
+   `<div><h3>${esc(signName(a))} / ${esc(signName(b))}</h3><div class="pairSigns">${symbolTile(a,q.series)}${symbolTile(b,q.series)}</div></div>`).join('');
+  return atlas(q.series)+`<div class="compareStrip">${pairs}</div>
+   <details class="legend" ${q.cat?'open':''}><summary>${tr('查閱慣用符號','Browse conventional signs')}</summary>
+   <div class="symbolList">${keysOf(q.series,q.cat).map(k=>symbolTile(k,q.series)).join('')}</div>${sw}</details>`;
  },
  control(name,value){
   if(name==='cat'){q.cat=+value;render();}
@@ -636,7 +868,7 @@ const gridCtl={
  },
  next(old){return this.init(null,{digits:old.digits,lens:old.lens});},
  describe(){
-  const spot=q.markers[q.target], value=ref(...spot,q.digits), split=q.digits/2;
+  const spot=S.mode?q.markers[q.target]:[2.45,2.65], value=ref(...spot,q.digits), split=q.digits/2;
   const find=!S.game;
   return {title:tr('東行線與北行線','Eastings and northings'),tag:'1 '+t('km')+' × 1 '+t('km'),tools:
    sel('digits',tr('格網座標位數','Reference length'),[[4,tr('四位數字','Four figures')],[6,tr('六位數字','Six figures')]],q.digits)+
@@ -681,7 +913,15 @@ const gridCtl={
     ${seq(9).map(i=>line(x+(i+1)*6.6,y,x+(i+1)*6.6,y+66,'stroke="#557e58" stroke-width=".6" pointer-events="none"')+line(x,y+(i+1)*6.6,x+66,y+(i+1)*6.6,'stroke="#557e58" stroke-width=".6" pointer-events="none"')).join('')}
     ${label(x+33,y-9,'10 × 10',13)}${rect(x,y-18,66,18,'fill="transparent"')}</g>`;
   }
-  return wrapMap('gridMap',body,tr('互動格網地圖','Interactive grid map'));
+  const map=wrapMap('gridMap',body,tr('互動格網地圖','Interactive grid map'));
+  if(S.mode||q.digits===4)return map;
+  let inset=rect(0,0,350,333,'fill="#f7f9f2"')+rect(48,30,250,250,'fill="white"')+rect(148,105,25,25,'fill="#cce4a8"');
+  for(let i=0;i<=10;i++){
+   inset+=line(48+i*25,30,48+i*25,280,'stroke="#5484a3" stroke-width=".8"')+line(48,280-i*25,298,280-i*25,'stroke="#aa754b" stroke-width=".8"');
+   if(i<10)inset+=label(60+i*25,300,i,12)+label(37,269-i*25,i,12);
+  }
+  inset+=label(173,323,tr('由東行線 23 起數','From easting 23'),13)+label(50,20,tr('由北行線 47 起數','From northing 47'),13,'start')+dot([160.5,117.5],'P');
+  return split(tr('格網地圖','Grid map'),map,tr('放大 2347 方格','Square 2347 enlarged'),mapSVG('gridInset',inset,tr('十分位小格','Tenths inside the square'),350,333));
  },
  control(name,value){if(name==='digits'){q.digits=+value;q.hit=null;q.feedback=null;q.v.ref='';q.lens=q.digits===6;render();}},
  action(id){
@@ -716,7 +956,7 @@ function linearBar(x,y,div,amount,n=4,bad=0){
  const xs=seq(n+1).map(i=>x+div*i+(bad===3&&i===2?div*.35:0));
  let out='';
  for(let i=0;i<n;i++)out+=rect(xs[i],y,xs[i+1]-xs[i],13,`fill="${i%2?'#fffdf4':'#213d32'}" stroke="#213d32"`);
- for(let i=0;i<=n;i++)out+=line(xs[i],y-4,xs[i],y+18,'stroke="#2c463b"')+label(xs[i],y-13,fmt((bad===4?i+1:i)*amount),17);
+ for(let i=0;i<=n;i++)out+=line(xs[i],y-4,xs[i],y+18,'stroke="#2c463b"')+label(xs[i],y-13,amount===null&&i?'·':fmt((bad===4?i+1:i)*amount),17);
  return out+label(xs[n]+20,y+15,t('meter'),15,'start');
 }
 function rulerSvg(x,y,len=6,u=PXCM,draggable=''){
@@ -733,8 +973,32 @@ function scaleInit(_,old){
  if(old)return {combo:old.combo,rate:old.rate,segment:old.segment,error:old.error,rx:283,ry:270};
  return {combo:rnd(6),rate:[50,80,100,150,200,250,400][rnd(7)],segment:[.5,1,1.25,1.5,2][rnd(5)],error:rnd(5),rx:283,ry:270};
 }
+// 同一區域的兩個圖框。放大圖使用真實的 4× 視域比例。
+const LOCAL_ROAD='M0 221Q78 209 160 185L296 108 353 172 383 196 407 186 444 169Q486 178 534 213T760 226';
+function scaleComparison(){
+ const region=[282,103,190,105];
+ const paper=(small)=>{
+  const area=small?[0,0,760,420]:region;
+  const [x,y,w,h]=area;
+  let art=rect(0,0,760,420,'fill="#f1efdf"')+
+   path('M0 278Q174 317 301 266Q382 219 407 228Q488 227 559 285Q639 324 760 263V420H0Z','fill="#a9d2dc" stroke="#408596" stroke-width="2.5"')+
+   path(LOCAL_ROAD,'fill="none" stroke="#ac7d52" stroke-width="8"')+path(LOCAL_ROAD,'fill="none" stroke="#f4d2a3" stroke-width="5"')+
+   path('M327 153l28 3 28 40 14-50 47 23 34-30','fill="none" stroke="#8a887a" stroke-width="2.2"')+
+   [[369,163],[380,167],[384,173],[403,141],[415,151],[429,155],[353,157],[361,146]].map(([u,v])=>rect(u,v,6,6,'fill="#979887" stroke="#686b60" stroke-width=".4"')).join('')+
+   seq(7).map(i=>path(`M${432-i*11} ${103+i*8}Q${452-i*13} ${33+i*7} ${541-i*6} ${54+i*8}T${666-i*10} ${110+i*9}T${432-i*11} ${103+i*8}Z`,'fill="none" stroke="#a97a57" stroke-width="1.25"')).join('');
+  if(small)art+=rect(...region,'fill="none" stroke="#286450" stroke-width="5" stroke-dasharray="14 8"');
+
+  const units=small?400:100;
+  const px=small?106:26.5;
+  return `<div class="canvas"><svg viewBox="${area.join(' ')}" role="img" aria-label="${small?tr('整區示意圖','Illustrative map of wider area'):tr('同區的局部放大圖','Enlarged map of part of the same area')}">${art}
+   ${line(x+w*.07,y+h*.89,x+w*.07+px,y+h*.89,'stroke="#284436" stroke-width="'+(small?3:1)+'"')}
+   ${label(x+w*.07,y+h*.95,'0',small?13:4)}
+   ${label(x+w*.07+px,y+h*.95,units+' '+t('meter'),small?13:4)}</svg></div>`;
+ };
+ return split('1:20 000 · '+tr('較小比例','Smaller scale'),paper(true),'1:5 000 · '+tr('較大比例','Larger scale'),paper(false));
+}
 const scaleCtl={
- init:scaleInit,
+ init(s,old){return {...scaleInit(s,old),compare:!!old?.compare};},
  describe(){
   const [src,dst]=S.mode?conversions[q.combo]:[2,0];
   const rate=S.mode?q.rate:200, segment=S.mode?q.segment:1.5, amount=rate*segment;
@@ -744,20 +1008,26 @@ const scaleCtl={
     dst===2?inpt('amount',tr('每段代表的實際長度（米）','Ground distance per division (m)'),q.v.amount):
     dst===1?inpt('den',tr('分數比例尺的分母（1 : ____）','R.F. denominator (1 : ____)'),q.v.den):
     inpt('rate',tr('1 厘米比多少米？','How many metres does 1 cm represent?'),q.v.rate);
-  return {title:t('linear'),tag:tr('虛擬厘米','Virtual centimetres'),tools:row(btn('alignRuler',tr('把直尺移至比例尺下','Align ruler below scale')))+
+  const compare=!S.mode&&q.compare;
+  return {title:compare?tr('同一地區的兩種圖幅','Two scales of the same area'):t('linear'),tag:compare?t('fiction'):tr('虛擬厘米','Virtual centimetres'),
+   tools:(!S.mode?row(btn('measureScale',tr('量度比例尺','Measure the scale'),!compare),btn('compareScale',tr('比較圖幅','Compare map scales'),compare)):'')+
+    (!compare?row(btn('alignRuler',tr('把直尺移至比例尺下','Align ruler below scale'))):'')+
     (S.mode&&!S.game&&dst===2?copy(tr('請為指定厘米長度的每一格填上地面米數。','Label each equal division with its ground distance in metres.')):''),
-   prompt:!S.mode?tr('用直尺量度直線比例尺，再把三種表示法互相對照。','Measure the linear scale with the ruler, then compare the three expressions.'):
+   prompt:compare?tr('右圖放大的是左圖虛線框內的區域。','The right-hand map enlarges the area inside the dashed frame on the left.'):
+    !S.mode?tr('量度同一段道路的三種比例尺表示法。','Compare three ways to express the scale of the same road.'):
     S.game?tr('這三種比例尺的表示法全部正確嗎？選擇判斷及原因。','Are all three scales expressed correctly? Choose a verdict and reason.'):
     tr('把「'+t(types[src])+'」換算成「'+t(types[dst])+'」。','Convert the '+t(types[src])+' to a '+t(types[dst])+'.')+
       (dst===2?' '+tr('直線比例尺每格 '+segment+' 厘米。','Each division of the bar is '+segment+' cm.'):''),
-   steps:tr('先求圖上 1 厘米代表的地面距離。換算分數比例尺時，兩邊的單位須相同。','Find the ground distance for 1 cm on the map. For the R.F., express both distances in the same unit.'),
+   steps:compare?tr('比較兩圖的範圍。較大比例的圖幅以更多圖上空間顯示同一片實地，容許標示更細的地物。','Compare the map extents. A larger scale gives the same ground area more space on the map, so finer detail can be shown.'):
+    tr('先求圖上 1 厘米代表的地面距離。換算分數比例尺時，兩邊的單位須相同。','Find the ground distance for 1 cm on the map. For the R.F., express both distances in the same unit.'),
+   readout:compare?tr('1:5 000 的分母較小，比例較大。','1:5,000 has the smaller denominator and is the larger scale.'):!S.mode?tr('試查看 0 至 300 米一段，量得 1.5 厘米。','Measure the 0–300 m division. It is 1.5 cm long.'):'',
    hint:S.game?tr('逐項核對單位、地面距離換算、0 刻度和等距分段。','Check units, the ground distance conversion, the zero and the division spacing.'):
     tr('直線比例尺：每段地面米數 ÷ 每段圖上厘米。1 米 = 100 厘米。','Linear scale: metres per division ÷ centimetres per division. 1 m = 100 cm.'),
    answer:S.game?correctReasons[q.error]:
     dst===2?tr('每段 '+fmt(amount)+' 米；刻度從 0 開始，每次加 '+fmt(amount)+'。','Each division is '+fmt(amount)+' m. Start at 0 and add '+fmt(amount)+' per tick.'):
     '1:'+fmt(rate*100,0)+' · '+tr('1 厘米比 '+fmt(rate)+' 米','1 cm to '+fmt(rate)+' m'),
    form,canSubmit:!!S.mode,
-   legend:swatches([['#213d32',t('linear')],['#f4dc9d',t('ruler')]]),
+   legend:compare?swatches([['#ac7d52',tr('同一條道路','The same road')],['#a9d2dc',tr('水體','Water')]]):swatches([['#213d32',t('linear')],['#f4dc9d',t('ruler')]]),
    notes:panelNote(t('keyPoint'),[
     tr('說明式比例尺：1 厘米比 200 米。即圖上 1 厘米代表地面 200 米。','Statement scale: 1 cm to 200 m. One map centimetre represents 200 metres on the ground.'),
     tr('分數比例尺：200 米 = 20 000 厘米，所以 1:20 000。無須加單位；分母愈小，比例愈大。1:5 000 較 1:20 000 比例大，通常顯示較小範圍、較多細節。','Representative fraction: 200 m = 20,000 cm, hence 1:20,000. No units appear in the ratio. A smaller denominator means a larger scale: 1:5,000 usually shows a smaller area in more detail than 1:20,000.'),
@@ -766,6 +1036,7 @@ const scaleCtl={
    ])};
  },
  scene(){
+  if(!S.mode&&q.compare)return scaleComparison();
   const [src,dst]=S.mode?conversions[q.combo]:[2,0], err=S.mode&&S.game?q.error:0;
   const rate=S.mode?q.rate:200, seg=S.mode?q.segment:1.5, n=seg>1.5?3:4;
   const sx=108,y=193;
@@ -780,10 +1051,14 @@ const scaleCtl={
    const draft=Number.isFinite(val)?val:null;
    body+=linearBar(sx,y,seg*PXCM,draft,n);
   }else body+=label(56,y,tr('先換成同一單位。','Convert to the same unit first.'),20,'start');
+  if(!S.mode){
+   body+=path(LOCAL_ROAD,'transform="translate(408 -28) scale(.37 .52)" fill="none" stroke="#ad8056" stroke-width="12"')+
+    label(513,130,tr('同一段道路','Same road segment'),15);
+  }
   body+=rulerSvg(q.rx,q.ry,6,PXCM,'scaleRuler');
   return wrapMap('scaleMap',body,t('linear'),760,372);
  },
- action(id){if(id==='alignRuler'){q.rx=108;q.ry=213;repaint();}},
+ action(id){if(id==='alignRuler'){q.rx=108;q.ry=213;repaint();}if(id==='compareScale'||id==='measureScale'){q.compare=id==='compareScale';render();}},
  drag(kind,phase,p,origin,id,hold){
   if(kind!=='scaleRuler')return;
   if(phase==='start')return [q.rx,q.ry];
@@ -818,22 +1093,23 @@ const angleDelta=(a,b)=>((a-b+540)%360)-180;
 const distanceCtl={
  init(_,old){
   const route=old?.route??(S.mode?rnd(3):0);
-  return {route,rate:old?.rate??(S.mode?[100,150,200][rnd(3)]:200),p:[83,236],a:0,marks:[],step:-1,docked:false};
+  return {route,rate:old?.rate??(S.mode?[100,150,200][rnd(3)]:200),p:[83,236],a:0,marks:[],step:-1,docked:false,straight:old?.straight??!S.mode};
  },
  describe(){
   const ps=ROUTES[q.route], started=q.step>=0,done=q.step>=ps.length-1;
-  const metres=sumLength(ps)/stripCm*q.rate;
+  const metres=sumLength(ps)/stripCm*q.rate, direct=dist(ps[0],ps.at(-1))/stripCm*q.rate;
   const mode=q.docked?tr('讀取紙條終點對應的厘米刻度，然後按比例尺換算。','Read the centimetre mark at the last paper mark, then use the map scale.'):
    done?tr('拖動紙條放到下方厘米直尺上。','Drag the marked strip onto the centimetre ruler below.'):
    started?tr('拖動圓形把手繞折點旋轉，對準下一小段，再標記。','Drag the round handle to rotate about the fold, align the next segment, then mark it.'):
    tr('把紙條左端拖到 X，轉至第一小段，然後標記 X。','Drag the left end to X, rotate to the first segment, then mark X.');
   return {title:t('paper'),tag:'1 : '+fmt(q.rate*100,0),demo:true,
-   tools:row(btn('markX',tr('標記起點 X','Mark start X'),undefined,started),btn('markB',tr('標記折點／終點','Mark bend / end'),undefined,!started||done))+
+   tools:(!S.mode?row(btn('straightDistance',tr('比較直線與沿路距離','Compare straight and route distances'),q.straight)):'')+row(btn('markX',tr('標記起點 X','Mark start X'),undefined,started),btn('markB',tr('標記折點／終點','Mark bend / end'),undefined,!started||done))+
     range('paperAngle',tr('旋轉紙條','Rotate paper strip')+' (°)',q.a,-180,180,1)+
     row(btn('alignPaper',tr('移至起點 X','Move to X'),undefined,started),btn('dock',tr('放上厘米直尺','Place against the ruler'),undefined,!done)),
    prompt:S.mode?tr('用紙條量度曲線 X–Y 的實際長度。','Measure the ground length of curve X–Y with a paper strip.'):tr('一段一段轉動紙條，把彎曲的路線轉成一個直線讀數。','Rotate a paper strip through each straight segment to turn the curve into one length reading.'),
    steps:mode,hint:tr('固定最近的記號作轉軸，轉動後對準下一折點。最後以總厘米 × 每厘米代表的米數。','Keep the last mark fixed as the pivot. Rotate to the next bend. Multiply the total centimetres by metres per centimetre.'),
    readout:tr('比例尺：1 厘米比 '+q.rate+' 米','Scale: 1 cm to '+q.rate+' m')+'\n'+
+    (!S.mode&&q.straight?tr('直線 '+fmt(direct,0)+' 米　沿路 '+fmt(metres,0)+' 米','Straight line '+fmt(direct,0)+' m · Along the route '+fmt(metres,0)+' m')+'\n':'')+
     tr('標記進度 ','Marks ')+Math.max(0,q.step)+' / '+(ps.length-1)+(q.docked?'\n'+tr('以紙條左端對準直尺 0。','The left edge of the strip is aligned to the ruler’s zero.'):''),
    answer:fmt(sumLength(ps)/stripCm,2)+' '+t('cm')+' × '+q.rate+' '+t('meter')+' = '+fmt(metres,1)+' '+t('meter')+' = '+fmt(metres/1000,4)+' '+t('km'),
    form:S.mode?inpt('length',tr('實際距離','Ground distance'),q.v.length)+sel('unit',tr('單位','Unit'),[['m',t('meter')],['km',t('km')]],q.v.unit||'m','answer'):'',
@@ -852,7 +1128,7 @@ const distanceCtl={
    poly(ps,'fill="none" stroke="#a95630" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"');
   const fold=ps.map((v,i)=>circle(...v,4,`fill="${i<=q.step?'#396345':'white'}" stroke="#944a2a" stroke-width="1.7"`)).join('');
   const lines=seq(6).map(i=>path(`M0 ${90+i*28}Q180 ${15+i*31} 345 ${75+i*28}T760 ${65+i*30}`,'fill="none" stroke="#a38966" stroke-opacity=".53"')).join('');
-  let body=gridPaper(760,410,28)+lines+curve+fold+north(707,67)+dot(ps[0],'X')+dot(ps.at(-1),'Y')+
+  let body=gridPaper(760,410,28)+lines+curve+(q.straight?line(...ps[0],...ps.at(-1),'stroke="#217784" stroke-width="2.6" stroke-dasharray="8 5"'):'')+fold+north(707,67)+dot(ps[0],'X')+dot(ps.at(-1),'Y')+
    rect(21,285,713,116,'rx="11" fill="#fffdf5" stroke="#aab5a3"')+label(36,309,t('ruler'),17,'start')+
    rulerSvg(dockX,dockY+13,10,stripCm)+label(707,105,'1 : '+fmt(q.rate*100,0),16,'end')+
    `<g transform="translate(${start[0]} ${start[1]}) rotate(${q.a})">
@@ -866,6 +1142,7 @@ const distanceCtl={
  },
  action(id){
   const ps=ROUTES[q.route];
+  if(id==='straightDistance'){q.straight=!q.straight;render();}
   if(id==='alignPaper'){q.p=[...ps[0]];q.docked=false;render();}
   if(id==='dock'){this.dock();render();}
   if(id==='markX'){
@@ -975,8 +1252,8 @@ const dirCtl={
     row(btn('pro',tr('量角器','Protractor'),q.pro,!q.placed),btn('center',tr('把中心移到 A','Centre on A'),undefined,!q.pro))+
     sel('semi',tr('量角器類型','Protractor type'),[['full',tr('全圓','Full circle')],['east',tr('半圓・東側（0°–180°）','Semicircle · east (0°–180°)')],['west',tr('半圓・西側（360°–180°）','Semicircle · west (360°–180°)')]],q.semi)+
     range('proAngle',tr('旋轉量角器','Rotate protractor'),q.pa,-180,180,1):
-    range('compassTurn',tr('轉動指針','Rotate the compass needle'),q.bearing,0,359,1),
-   prompt:S.mode?tr('求由 A 至 B 的'+t(kind)+'。','Find the '+t(kind)+' from A to B.'):tr('拖動羅盤指針，比較三種方向表示法。','Turn the compass needle to compare three ways to express direction.'),
+    range('compassTurn',tr('移動 B 的方向','Move B around A'),q.bearing,0,359,1),
+   prompt:S.mode?tr('求由 A 至 B 的'+t(kind)+'。','Find the '+t(kind)+' from A to B.'):tr('繞 A 移動 B，比較三種方向表示法。','Move B around A to compare three ways to express direction.'),
    steps:S.mode?steps:tr('方位角從北順時針量度。象限角從南或北起，朝東或西量度。','Measure whole-circle bearings clockwise from north. Measure reduced bearings east or west from north or south.'),
    readout:!S.mode?pointName(compassIndex(b))+' · '+padBearing(b)+' · '+redText(b):q.pro?
     tr('量角器 0° 偏離正北：','Protractor zero offset from north: ')+fmt(q.pa,0)+'°'+(ready?tr(' · 中心已對準 A',' · Centred on A'):''):'',
@@ -994,7 +1271,10 @@ const dirCtl={
     const a=i*22.5, q1=polar(p,r,a),q2=polar(p,r-16,a),q3=polar(p,r+27,a);
     out+=line(...q1,...q2,'stroke="#577060" stroke-width="2"')+label(q3[0],q3[1]+5,pointName(i),i%4===0?20:15);
    }
-   out+=polygon([polar(p,122,b),polar(p,20,b+90),polar(p,64,b+180),polar(p,20,b-90)],'fill="#29755d" stroke="#164f40" data-drag="needle"')+circle(...p,6,'fill="#f4dda0"');
+   out+=polygon([polar(p,122,b),polar(p,16,b+90),polar(p,57,b+180),polar(p,16,b-90)],'fill="#29755d" stroke="#164f40" data-drag="needle"')+
+    circle(...p,13,'fill="#fffdf3" stroke="#286650" stroke-width="1.6"')+label(p[0],p[1]+4,'A',13);
+   const needle=polar(p,111,b);
+   out+=circle(...needle,14,'fill="#fdf9e5" stroke="#24664b" stroke-width="2" data-drag="needle"')+label(needle[0],needle[1]+4,'B',13);
    return wrapMap('compassMap',out,tr('羅盤','Compass'),760,410);
   }
   const A=q.A,B=q.B;
@@ -1094,12 +1374,30 @@ const counts=list=>[list.filter(x=>x===1).length,list.filter(x=>x===2).length];
 const areaCtl={
  init(_,old){
   const lake=old?.lake??(S.mode?rnd(3):0), names=old?.names??(S.mode?rnd(2):0);
-  return {lake,names,rate:old?.rate??(S.mode?[40,100,200][rnd(3)]:100),paint:seq(84).map(()=>0),key:seq(84).map(i=>squareKind(LAKES[lake],i%12,Math.floor(i/12))),step:0, brush:0};
+  return {lake,names,rate:old?.rate??(S.mode?[40,100,200][rnd(3)]:100),paint:seq(84).map(()=>0),key:seq(84).map(i=>squareKind(LAKES[lake],i%12,Math.floor(i/12))),step:0, brush:0, example:old?.example??0};
  },
  describe(){
   const [f,p]=counts(q.paint),[F,P]=counts(q.key);
   const equivalent=F+P/2, size=(q.rate*.5)**2, total=equivalent*size;
   const obj=q.names?tr('林地','Woodland'):tr('池塘','Pond');
+  if(!S.mode){
+   const stages=[tr('規則形狀','Regular shape'),t('full'),t('part'),tr('換算面積','Convert to ground area')];
+   const qText=[tr('先把圖上長和闊換成地面長度。','Convert the map length and width to ground distances first.'),
+    tr('哪些方格完全在池塘內？','Which squares are entirely inside the pond?'),
+    tr('哪些方格只有一部分在池塘內？','Which squares are only partly inside the pond?'),
+    tr('將等效總格數乘以每格實際面積。','Multiply the equivalent number of squares by the ground area per square.')];
+   const measures=[
+    tr('圖上 2 厘米 × 1 厘米 → 200 米 × 100 米 = 20 000 平方米','Map: 2 cm × 1 cm → 200 m × 100 m = 20,000 m²'),
+    t('full')+' '+F,
+    t('full')+' '+F+' · '+t('part')+' '+P,
+    F+' + '+P+' ÷ 2 = '+fmt(equivalent)+'\n(0.5 × '+q.rate+')² = '+fmt(size)+' m²\n'+fmt(equivalent)+' × '+fmt(size)+' = '+fmt(total)+' m²'];
+   return {title:stages[q.example],tag:'1:10 000',tools:row(...stages.map((x,i)=>btn('areaExample'+i,x,q.example===i))),
+    prompt:qText[q.example],readout:measures[q.example],steps:q.example===0?
+    tr('比例尺為 1:10 000，圖上 1 厘米代表 100 米。用換算後的長和闊相乘。','At 1:10,000, 1 cm represents 100 m. Multiply the converted length and width.'):
+    tr('小方格圖上邊長 0.5 厘米，地面邊長為 50 米。每兩個不完整格按一個完整格計。','Each 0.5 cm square represents 50 m on each side. Count every two incomplete squares as one complete square.'),
+    legend:swatches([['#72b894',t('full')],['#f7bb73',t('part')]]),
+    notes:panelNote(t('keyPoint'),[tr('長方形面積 = 長 × 闊。三角形面積 = 底 × 高 ÷ 2。','Rectangle area = length × width. Triangle area = base × height ÷ 2.'),tr('將等效格數乘以每格地面面積。方格法估算的面積受格網大小和邊界形狀影響。','Multiply the equivalent square count by the ground area per square. The grid size and the shape of the boundary affect the estimate.')])};
+  }
   return {title:obj+' · '+tr('不規則形狀','Irregular shape'),tag:'0.5 '+t('cm')+' × 0.5 '+t('cm'),
    tools:sel('brush',tr('方格標記方式','Marking mode'),[[0,tr('循環：完整 → 不完整 → 取消','Cycle: complete → incomplete → clear')],[1,t('full')],[2,t('part')],[3,tr('擦除','Erase')]],q.brush)+row(btn('clearSquares',tr('清除方格','Clear squares'))),
    prompt:tr('用方格法估算'+obj+'的實際面積。','Estimate the ground area of the '+obj.toLowerCase()+' by counting grid squares.'),
@@ -1117,11 +1415,18 @@ const areaCtl={
    notes:panelNote(t('keyPoint'),[tr('長方形面積 = 長 × 闊；三角形面積 = 底 × 高 ÷ 2。使用實際長度及相同單位。','Rectangle area = length × width. Triangle area = base × height ÷ 2. Use ground lengths in the same unit.'),tr('把小方格網覆在不規則地物上。完全被地物覆蓋為完整格，部分被覆蓋為不完整格。','Place a grid over the irregular feature. A square fully covered is complete. A partially covered square is incomplete.'),tr('教材方法把每兩個不完整格視作一個完整格，所以所得面積是估算值。先換算每格的邊長，再平方。','The textbook method treats two incomplete squares as one complete square, giving an estimate. Convert a side length first, then square it.')])};
  },
  scene(){
+  if(!S.mode&&q.example===0){
+   const body=gridPaper(760,420,32)+rect(200,121,360,180,'fill="#cae1b5" stroke="#537d60" stroke-width="2"')+
+    line(200,91,560,91,'stroke="#526d5b" stroke-width="2"')+label(380,78,'2 '+t('cm'),20)+
+    line(595,121,595,301,'stroke="#526d5b" stroke-width="2"')+label(615,211,'1 '+t('cm'),20,'start')+
+    label(380,233,tr('長方形','Rectangle'),26)+label(380,365,'1 : 10 000',20);
+   return wrapMap('areaRectangle',body,tr('規則地物的面積','Area of a regular feature'));
+  }
   const {x,y,w,c,r}=AREA, obj=LAKES[q.lake];
   let body=gridPaper(760,420,32)+polygon(obj.map(([a,b])=>[x+a*w,y+b*w]),`fill="${q.names?'#b9d6a1':'#b5deeb'}" stroke="${q.names?'#56834a':'#318ba3'}" stroke-width="2"`);
   for(let i=0;i<c*r;i++){
-   const v=show()||!S.mode?q.key[i]:q.paint[i], a=x+(i%c)*w,b=y+Math.floor(i/c)*w;
-   body+=rect(a,b,w,w,`fill="${v===1?'#42986e':v===2?'#eea64a':'transparent'}" fill-opacity=".55" stroke="#6c7b67" stroke-width=".7" data-tap="sq${i}"`);
+   const v=show()?q.key[i]:!S.mode?(q.key[i]===1||q.example>=2?q.key[i]:0):q.paint[i], a=x+(i%c)*w,b=y+Math.floor(i/c)*w;
+   body+=rect(a,b,w,w,`fill="${v===1?'#42986e':v===2?'#eea64a':'transparent'}" fill-opacity=".55" stroke="#6c7b67" stroke-width=".7" ${S.mode?'data-tap="sq'+i+'"':''}`);
    if(v)body+=label(a+w/2,b+w/2+5,v===1?'✓':'½',20);
   }
   body+=label(x,26,tr('每格邊長 0.5 厘米','Each square: 0.5 cm per side'),15,'start')+label(380,403,'1 : '+fmt(q.rate*100,0),18)+north(708,62);
@@ -1135,7 +1440,7 @@ const areaCtl={
   q.paint[i]=v?v%3:(q.paint[i]+1)%3;
   if(q.step){q.step=0;q.v=Object.create(null);q.feedback=null;render();}else repaint();
  },
- action(id){if(id==='clearSquares'){q.paint.fill(0);q.step=0;q.v=Object.create(null);q.feedback=null;render();}},
+ action(id){if(id.startsWith('areaExample')){q.example=+id.at(-1);render();}if(id==='clearSquares'){q.paint.fill(0);q.step=0;q.v=Object.create(null);q.feedback=null;render();}},
  submit(){
   if(q.step===0){
    const wrong=q.key.filter((x,i)=>x!==q.paint[i]).length;
@@ -1236,10 +1541,18 @@ function presetSegments(p,n=45){
  if(!contourCache.has(key))contourCache.set(key,contourSegments((x,z)=>reliefHeight(p,x,z),n));
  return contourCache.get(key);
 }
-const profilePoints=(preset,a=.88,z=0)=>{
- const cross=(preset===4||preset===5||preset===6);
- return seq(65).map(i=>[i/64,reliefHeight(preset,cross?z:mix(-a,a,i/64),cross?mix(-a,a,i/64):z)]);
-};
+const LAND_MAP={x:156,y:23,size:328};
+const landXY=([x,z])=>[LAND_MAP.x+(x+1)*LAND_MAP.size/2,LAND_MAP.y+(z+1)*LAND_MAP.size/2];
+const landPoint=([x,y])=>[(x-LAND_MAP.x)*2/LAND_MAP.size-1,(y-LAND_MAP.y)*2/LAND_MAP.size-1];
+function defaultTransect(model){
+ return [4,5,6].includes(model)?[[0,-.84],[0,.84]]:[[-.84,0],[.84,0]];
+}
+function profilePoints(preset,ends){
+ const [a,b]=ends;
+ return seq(81).map(i=>[i/80,Math.max(0,reliefHeight(preset,mix(a[0],b[0],i/80),mix(a[1],b[1],i/80)))]);
+}
+const lessonDist=()=>dist(q.ends[0],q.ends[1])*900;
+const C_PAIRS=[null,[4,5],[1,2],[7,8]];
 // 保形三次插值：在峰、谷及水平段避免出現不合理的過衝。
 function smoothProfile(nodes){
  const slopes=nodes.slice(1).map(([t,z],i)=>(z-nodes[i][1])/(t-nodes[i][0]));
@@ -1292,66 +1605,93 @@ function plotSpace(ve,d,max,min){
  return {min,max,ppu,Y:z=>CBOX.y-(z-min)*ppu};
 }
 function profileSVG(id,nodes,o={}){
- const {ve=2,d=1600,min=0,max=320,labels=true,sight=true,hideVerdict=false,grid=true,river=null,ghost=null,plotMarks=null,canPlot=false}=o;
+ const {ve=2,d=1600,min=0,max=320,labels=true,sight=true,hideVerdict=false,grid=true,river=null,ghost=null,plotMarks=null,canPlot=false,fitRatio=false}=o;
  const sp=plotSpace(ve,d,max,min),Y=sp.Y;
+ const width=fitRatio?Math.min(CBOX.w,d*sp.ppu/ve):CBOX.w;
+ const left=CBOX.x+(CBOX.w-width)/2,X=t=>left+width*t;
  const live=nodes.length>1, smoothP=live?sampled(nodes):[];
  const dY=20;
  let body=rect(0,0,640,370,'fill="#fbfaef"');
  if(grid){
-  for(let z=min;z<=max;z+=dY){
-   body+=line(CBOX.x,Y(z),CBOX.x+CBOX.w,Y(z),`stroke="${z%100===0?'#a6b6a6':'#d6ddcb'}" stroke-width=".8"`);
-   body+=label(CBOX.x-8,Y(z)+4,z,13,'end');
+  for(let z=min;z<=max;z+=fitRatio?40:dY){
+   body+=line(left,Y(z),X(1),Y(z),`stroke="${z%100===0?'#a6b6a6':'#d6ddcb'}" stroke-width=".8"`);
+   body+=label(left-8,Y(z)+4,z,13,'end');
   }
   for(let i=0;i<=8;i++){
-   const x=plotX(i/8);body+=line(x,Y(max),x,Y(min),'stroke="#d6ddcb" stroke-width=".8"')+label(x,Y(min)+19,fmt(d*i/8,0),12);
+   const x=X(i/8);body+=line(x,Y(max),x,Y(min),'stroke="#d6ddcb" stroke-width=".8"')+(i>0&&i<8&&(!fitRatio||i%2===0)?label(x,Y(min)+19,fmt(d*i/8,0),12):'');
   }
-  body+=path(`M${CBOX.x} ${Y(max)}V${Y(min)}H${CBOX.x+CBOX.w}`,'stroke="#526b59" fill="none" stroke-width="1.5"');
-  if(min>0)body+=path(`M${CBOX.x-5} ${Y(min)-8}l10-4m-10 9 10-4`,'stroke="#53685c" stroke-width="1.6"');
+  body+=path(`M${left} ${Y(max)}V${Y(min)}H${X(1)}`,'stroke="#526b59" fill="none" stroke-width="1.5"');
+  if(min>0)body+=path(`M${left-5} ${Y(min)-8}l10-4m-10 9 10-4`,'stroke="#53685c" stroke-width="1.6"');
  }
- body+=label(CBOX.x,Math.max(19,Y(max)-12),t('height')+' ('+t('meter')+')',15,'start')+
-  label(CBOX.x+CBOX.w,365,t('distance')+' ('+t('meter')+')',13,'end')+
-  label(plotX(0),Y(min)+35,'A',15)+label(plotX(1),Y(min)+35,'B',15);
+ body+=label(left,Math.max(19,Y(max)-12),t('height')+' ('+t('meter')+')',15,'start')+
+  label(X(.5),365,t('distance')+' ('+t('meter')+')',13,'middle')+
+  label(X(0),Y(min)+19,'A',15)+label(X(1),Y(min)+19,'B',15);
  if(live){
-  const screen=smoothP.map(([t,z])=>[plotX(t),Y(z)]);
-  body+=polygon([[plotX(0),Y(min)],...screen,[plotX(1),Y(min)]],'fill="#c6d7a7" fill-opacity=".66"')+poly(screen,'fill="none" stroke="#336348" stroke-width="2.8"');
+  const screen=smoothP.map(([t,z])=>[X(t),Y(z)]);
+  body+=polygon([[X(0),Y(min)],...screen,[X(1),Y(min)]],'fill="#c6d7a7" fill-opacity=".66"')+poly(screen,'fill="none" stroke="#336348" stroke-width="2.8"');
   if(sight){
    const blocks=stats(smoothP,d).blocks;
-   body+=line(plotX(0),Y(nodes[0][1]),plotX(1),Y(nodes.at(-1)[1]),`stroke="${hideVerdict?'#5f6388':blocks?'#b26432':'#23734d'}" stroke-width="2.2" stroke-dasharray="8 4"`);
+   body+=line(X(0),Y(nodes[0][1]),X(1),Y(nodes.at(-1)[1]),`stroke="${hideVerdict?'#5f6388':blocks?'#b26432':'#23734d'}" stroke-width="2.2" stroke-dasharray="8 4"`);
   }
  }
  if(ghost){
   const refLine=sampled(ghost), blocked=stats(refLine,d).blocks;
-  body+=poly(refLine.map(([t,z])=>[plotX(t),Y(z)]),'stroke="#7a5b9e" stroke-dasharray="6 4" stroke-width="2.7" fill="none"');
-  if(sight)body+=line(plotX(0),Y(ghost[0][1]),plotX(1),Y(ghost.at(-1)[1]),(blocked?'stroke="#b26432"':'stroke="#23734d"')+' stroke-width="2" stroke-dasharray="10 5"');
+  body+=poly(refLine.map(([t,z])=>[X(t),Y(z)]),'stroke="#7a5b9e" stroke-dasharray="6 4" stroke-width="2.7" fill="none"');
+  if(sight)body+=line(X(0),Y(ghost[0][1]),X(1),Y(ghost.at(-1)[1]),(blocked?'stroke="#b26432"':'stroke="#23734d"')+' stroke-width="2" stroke-dasharray="10 5"');
  }
  if(river!==null&&live){
   const yy=Y(smoothProfile(nodes)(river));
-  body+=circle(plotX(river),yy,4,'fill="#277f9a"')+label(plotX(river)+8,yy-11,t('river'),13,'start');
+  body+=circle(X(river),yy,4,'fill="#277f9a"')+label(X(river)+8,yy-11,t('river'),13,'start');
  }
- const shown=plotMarks||nodes;
+ const shown=plotMarks||(labels||nodes.length<3?nodes:[nodes[0],nodes.at(-1)]);
  shown.forEach(([u,z],i)=>{
-  const x=plotX(u),y=Y(z);
+  const x=X(u),y=Y(z);
   body+=circle(x,y,4.5,'fill="#286447" stroke="#fffdf7" stroke-width="1.3"');
   if(labels&&shown.length<28)body+=label(x,y+(i%2?-13:17),fmt(z,0),13);
  });
- if(canPlot)body+=rect(CBOX.x-13,Y(max)-9,CBOX.w+26,Y(min)-Y(max)+20,'fill="transparent" data-tap="plot"');
+ if(canPlot)body+=rect(left-13,Y(max)-9,CBOX.w+26,Y(min)-Y(max)+20,'fill="transparent" data-tap="plot"');
  return wrapMap(id,body,t('section'),640,370);
 }
-function presetMap(p,section){
- const ox=43,oy=32,w=554,h=294,project=([x,z])=>[ox+(x+1)*w/2,oy+(z+1)*h/2];
- let body=gridPaper(640,370,28)+rect(ox,oy,w,h,'fill="#f6efd8" stroke="#899686"');
+const reliefPlanCache=new Map();
+function reliefPlan(p){
+ if(reliefPlanCache.has(p))return reliefPlanCache.get(p);
+ const {x,y,size}=LAND_MAP;
+ let art=rect(x,y,size,size,'fill="#f7eed7" stroke="#94a391" stroke-width="1.5"');
  for(const {level,seg} of presetSegments(p)){
-  const d=seg.map(([a,b])=>'M'+points([project(a)])+'L'+points([project(b)])).join('');
-  body+=path(d,`fill="none" stroke="#966339" stroke-width="${level%100===0?1.8:.9}"`);
-  const edge=seg[Math.floor(seg.length*.37)];
-  if(level%40===0&&edge)body+=label(...project(edge[0]),level,13);
+  const d=seg.map(([a,b])=>'M'+points([landXY(a)])+'L'+points([landXY(b)])).join('');
+  art+=path(d,`fill="none" stroke="#ad7144" stroke-width="${level%100===0?1.65:1}"`);
+  const mid=seg[Math.floor(seg.length*.37)];
+  if(level%40===0&&mid)art+=label(...landXY(mid[0]),level,13);
  }
- if(section){
-  const cross=[4,5,6].includes(p),x=cross?[0,-.88]:[-.88,0],y=cross?[0,.88]:[.88,0];
-  body+=line(...project(x),...project(y),'stroke="#217860" stroke-width="2.4" stroke-dasharray="7 4"')+dot(project(x),'A')+dot(project(y),'B');
+ reliefPlanCache.set(p,art);
+ return art;
+}
+function presetMap(p,ends=null,editable=false,key='reliefMap'){
+ const {x,y,size}=LAND_MAP;
+ let body=gridPaper(640,370,28)+reliefPlan(p);
+ if(ends){
+  const [a,b]=ends.map(landXY);
+  body+=line(...a,...b,'stroke="#23796b" stroke-width="2.5" stroke-dasharray="7 4"');
+  if(editable)body+=line(...a,...b,'stroke="transparent" stroke-width="23" data-drag="transect"');
+  [a,b].forEach(([cx,cy],i)=>{
+   body+=circle(cx,cy,14,`fill="#f3fbef" stroke="#206451" stroke-width="2" ${editable?'data-drag="end'+i+'"':''}`)+label(cx,cy+4,i?'B':'A',13,'middle','font-weight="700"');
+  });
  }
- body+=north(607,60)+label(44,353,'V.I. 20 '+t('meter'),15,'start')+label(587,353,'0 — 400 '+t('meter'),13,'end');
- return wrapMap('reliefMap',body,t('map'),640,370);
+ body+=north(540,89)+label(52,304,'V.I. 20 '+t('meter'),14,'start')+
+  line(53,329,53+size*2/9,329,'stroke="#406858" stroke-width="2"')+
+  label(53,349,'0',11,'start')+label(53+size*2/9,349,'400 '+t('meter'),11);
+ return wrapMap(key,body,t('map'),640,370);
+}
+function profileCompare(){
+ const pair=C_PAIRS[q.pair];
+ const panels=pair.map((p,i)=>{
+  const ends=defaultTransect(p);
+  return `<div class="reliefCompare"><h3>${esc(reliefName(p))}</h3>
+   ${presetMap(p,ends,false,'reliefCompare'+i)}
+   ${profileSVG('profileCompare'+i,profilePoints(p,ends),{d:dist(...ends)*900,ve:1,labels:false,sight:false,fitRatio:true})}
+   <p class="copy pad">${esc(reliefInfo(p))}</p></div>`;
+ });
+ return `<div class="mapSplit">${panels.join('')}</div>`;
 }
 function split(leftTitle,left,rightTitle,right){
  return `<div class="mapSplit"><div><h3>${esc(leftTitle)}</h3>${left}</div><div><h3>${esc(rightTitle)}</h3>${right}</div></div>`;
@@ -1476,15 +1816,15 @@ function checkRelief(id,nodes,lines){
 const terrainBox=()=>`<div id="threeStage" class="stage3" aria-label="${tr('3D 地形檢視器','3D terrain viewer')}"></div>`;
 const reliefCtl={
  init(_,old){
-  const target=old?.target??rnd(RELIEF.length);
+  const target=old?.target??rnd(RELIEF.length), model=old?.model??7;
   const base=S.mode&&S.game===2?EXAMPLES[target]:[100,100];
-  return {target,model:old?.model??0,view3:0,res:128,ve:2,lines:[],ids:0,georev:0,za:base[0],zb:base[1],h:120,
+  return {target,model,ends:defaultTransect(model),shift:0,pair:0,view3:0,res:128,ve:2,lines:[],ids:0,georev:0,za:base[0],zb:base[1],h:120,
    slopeAuto:0,eraser:false,selected:null,overlay:true,section:true,sight:true,broken:false,
    setup:old?.setup??rnd(SKETCH_CASES.length),goal:old?.goal??rnd(2),paper:Object.create(null),plot:Object.create(null),drawSight:false};
  },
  describe(){
   const viewOpts=row(btn('show2',tr('2D 等高線','2D contours'),q.view3===0),btn('show3',tr('3D 地形','3D terrain'),q.view3===1),btn('showBoth',tr('並排檢視','Split view'),q.view3===2));
-  const view3Tools=q.view3?range('ve',t('ve')+' (V.E.)',q.ve,1,5,.1)+
+  const view3Tools=q.view3?(S.mode?range('ve',t('ve')+' (V.E.)',q.ve,1,5,.1):'')+
    sel('res',tr('高度圖解析度','Heightmap resolution'),[[128,'128 × 128'],[256,'256 × 256']],q.res)+
    row(btn('overlay',t('contour'),q.overlay),btn('slice',tr('A–B 切片','A–B slice'),q.section),btn('resetOrbit',tr('重置視角','Reset view'))) +
    row(btn('viewTop',tr('俯視','Top'),false),btn('viewSide',tr('側視','Side'),false),btn('viewIso',tr('斜視','Oblique'),false)):'';
@@ -1501,13 +1841,25 @@ const reliefCtl={
     tr('互見度：由 A、B 的高度畫一條直線；地面高於視線便受阻，否則可互見。這裏採用教材的地面端點視線。','Intervisibility: draw a straight line between the heights of A and B. The view is blocked where the land rises above the line. This follows the textbook convention of using the ground heights at the endpoints.')
    ]),demo:true
   };
-  if(!S.mode)return {...common,tools:
-   sel('model',tr('地勢形貌','Relief feature'),RELIEF.map((_,i)=>[i,reliefName(i)]),q.model)+viewOpts+view3Tools+
-   (q.view3?'':row(btn('slice',tr('A–B 剖線','A–B transect'),q.section))),
-   prompt:reliefName(q.model),steps:reliefInfo(q.model),hint:'',
-   readout:tr('對照垂直間距與等高線疏密。','Compare contour interval and spacing.')+(q.view3?'\nV.E. '+fmt(q.ve,1)+'×':''),
-   answer:reliefInfo(q.model),
-   notes:common.notes+`<details><summary>${tr('全套地勢形貌圖解','All relief feature diagrams')}</summary><div class="symbolList">${RELIEF.map((_,i)=>btn('model'+i,reliefName(i),i===q.model)).join('')}</div></details>`};
+  if(!S.mode){
+   const links=profilePoints(q.model,q.ends), d=lessonDist(), statsAB=stats(links,d);
+   const max=Math.max(...links.map(p=>p[1])), min=Math.min(...links.map(p=>p[1]));
+   const pairOpts=sel('pair',tr('對照地勢形貌','Compare relief features'),C_PAIRS.map((v,i)=>[i,v?v.map(reliefName).join(' / '):tr('單一地形','Single landform')]),q.pair);
+   return {...common,title:q.pair?tr('對照地勢形貌','Compare relief features'):tr('地形、橫切面與視線','Terrain, profile and sight line'),
+    tools:pairOpts+(q.pair?'':
+     sel('model',tr('地勢形貌','Relief feature'),RELIEF.map((_,i)=>[i,reliefName(i)]),q.model)+viewOpts+
+     range('sectionShift',tr('平移 A–B 剖線','Shift the A–B transect'),q.shift,-70,70,2)+
+     range('ve',t('ve')+' (V.E.)',q.ve,1,5,.1)+
+     row(btn('resetSection',tr('重設剖線','Reset transect')),btn('sightLearn',tr('畫視線','Draw sight line'),q.sight))+
+     view3Tools),
+    prompt:q.pair?C_PAIRS[q.pair].map(reliefName).join(' / '):reliefName(q.model),
+    steps:q.pair?tr('比較等高線的形狀、疏密和橫切面，再找出可用於辨認的線索。','Compare contour shape, spacing and cross sections to decide which clues distinguish the landforms.'):
+     reliefInfo(q.model)+' '+tr('拖動 A、B 或用滑桿平移剖線。','Drag A and B, or use the slider to shift the transect.'),
+    readout:q.pair?'':t('distance')+' '+fmt(d,0)+' '+t('meter')+' · '+tr('沿線最低／最高','Lowest / highest on line')+' '+fmt(min,0)+' / '+fmt(max,0)+' '+t('meter')+'\n'+
+     t('gradient')+' '+(statsAB.rise<.1?'0':gradientText(links,d))+' · V.E. '+fmt(q.ve,1)+'×'+(q.sight?' · '+sightText(links,d):''),
+    answer:reliefInfo(q.model),
+    notes:common.notes};
+  }
   if(S.game===0){
    const c=SKETCH_CASES[q.setup], p=Object.values(q.paper).length, n=Object.keys(q.plot).length,k=marks(c).length;
    const ready=p===k;
@@ -1549,11 +1901,12 @@ const reliefCtl={
  },
  scene(){
   if(!S.mode){
-   if(q.view3===1)return terrainBox();
-   const map=presetMap(q.model,q.section);
-   const graph=profileSVG('modelSection',profilePoints(q.model),{sight:true,ve:2,labels:false});
-   return q.view3===2?graphShell(map,terrainBox(),t('map'),tr('3D 地形','3D terrain')):
-    graphShell(map,graph,t('map'),t('section'));
+   if(q.pair)return profileCompare();
+   const map=presetMap(q.model,q.section?q.ends:null,true);
+   const graph=profileSVG('modelSection',profilePoints(q.model,q.ends),
+    {sight:q.sight,ve:q.ve,d:lessonDist(),labels:false,fitRatio:true});
+   const profile=graphShell(q.view3===1?terrainBox():map,graph,q.view3===1?tr('3D 地形','3D terrain'):t('map'),t('section'));
+   return q.view3===2?profile+`<div class="sceneExtra"><div class="cardHead"><h3>${tr('3D 地形與同一剖線','3D terrain and the same transect')}</h3></div>${terrainBox()}</div>`:profile;
   }
   if(S.game===0){
    const c=SKETCH_CASES[q.setup], m=marks(c), plotted=Object.entries(q.plot).map(([i,z])=>[m[i][0],z]).sort((a,b)=>a[0]-b[0]);
@@ -1577,12 +1930,21 @@ const reliefCtl={
  },
  control(name,value,final){
   if(name==='ve'){q.ve=+value;repaint();return;}
+  if(name==='model'){q.model=+value;q.ends=defaultTransect(q.model);q.shift=0;render();return;}
+  if(name==='sectionShift'){
+   const shift=+value, amount=(shift-q.shift)/100;
+   const [a,b]=q.ends,span=dist(a,b);
+   const dx=-(b[1]-a[1])*amount/span,dz=(b[0]-a[0])*amount/span;
+   this.translateTransect(q.ends,dx,dz);
+   q.shift=shift;repaint();return;
+  }
   q[name]=+value;
   if(name==='za'||name==='zb')q.georev++;
   render();
  },
  action(id){
-  if(id.startsWith('model')){q.model=+id.slice(5);render();return;}
+  if(id==='resetSection'){q.ends=defaultTransect(q.model);q.shift=0;render();return;}
+  if(id==='sightLearn'){q.sight=!q.sight;render();return;}
   if(id.startsWith('show')){q.view3={show2:0,show3:1,showBoth:2}[id]??q.view3;render();return;}
   if(['resetOrbit','viewTop','viewSide','viewIso'].includes(id)){Terrain3D.camera(id);return;}
   if(id==='deleteLine'&&q.selected!=null){q.lines=q.lines.filter(l=>l.id!==q.selected);q.selected=null;q.georev++;render();return;}
@@ -1614,6 +1976,19 @@ const reliefCtl={
   }
  },
  drag(kind,phase,p,start,id,hold){
+  if(id==='reliefMap'&&(!S.mode)&&['end0','end1','transect'].includes(kind)){
+   if(phase==='start')return q.ends.map(p=>[...p]);
+   const ll=landPoint(p);
+   if(kind==='transect'){
+    const from=landPoint(start);
+    this.translateTransect(hold,ll[0]-from[0],ll[1]-from[1]);
+   }else{
+    const j=+kind.at(-1), next=ll.map(v=>clamp(v,-.95,.95));
+    if(dist(hold[1-j],next)>.23)q.ends[j]=next;
+   }
+   q.shift=0;const range=$('tools').querySelector('[name=sectionShift]');if(range)range.value=0;
+   repaint();return;
+  }
   if(id!=='drawMap'||q.eraser)return;
   if(kind==='ink'){
    if(phase==='start')return {pts:[along(p)]};
@@ -1642,6 +2017,11 @@ const reliefCtl={
    q.selected=l.id;
    if(phase==='end'){q.georev++;render();}else repaint();
   }
+ },
+ translateTransect(ends,dx,dz){
+  const xs=ends.map(v=>v[0]),zs=ends.map(v=>v[1]);
+  const x=clamp(dx,-.95-Math.min(...xs),.95-Math.max(...xs)),z=clamp(dz,-.95-Math.min(...zs),.95-Math.max(...zs));
+  q.ends=ends.map(p=>[p[0]+x,p[1]+z]);
  },
  cancelDrag(){if(q.ink){q.ink=null;repaint();}},
  submit(){
@@ -1675,17 +2055,17 @@ const reliefCtl={
  terrain(){
   const editor=S.mode&&S.game!==0;
   const f=editor?smoothProfile(editorNodes()):null;
-  const cross=[4,5,6].includes(q.model)&&!editor;
+  const ends=editor?[[-.88,0],[.88,0]]:q.ends;
   const sample=editor?(x,z)=>{
    const height=f(clamp((x+.88)/1.76,0,1));
    return Math.max(0,height-32*z*z+12*Math.sin(2*x)*z);
   }:(x,z)=>reliefHeight(q.model,x,z);
-  return {key:editor?'draw-'+q.id+'-'+q.rev+'-'+q.georev:'model-'+q.model, sample,cross,ve:q.ve,res:q.res,overlay:q.overlay,section:q.section};
+  return {key:editor?'draw-'+q.id+'-'+q.rev+'-'+q.georev:'model-'+q.model, sample,ends,ve:q.ve,res:q.res,overlay:q.overlay,section:q.section};
  },
  demo(){
   if(!S.mode||S.game!==0){
    if(!q.view3){q.view3=1;render();}
-   Terrain3D.spin(true);
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)Terrain3D.spin(true);
    return ms=>ms<12500&&!!$('threeStage');
   }
   const c=SKETCH_CASES[q.setup],m=marks(c);q.paper={};q.plot={};q.drawSight=false;
@@ -1707,10 +2087,233 @@ function updateEditorialState(){
  $('steps').textContent=d.steps;$('readout').textContent=d.readout||'';
 }
 
+// 首頁把地形圖和剖面取自同一高度場。僅在首次開啟生成底圖，拖動時只更新剖線和剖面。
+const QUESTIONS=[
+ ['同一種地物，在不同地圖上長得一樣嗎？','Does the same feature look alike on different maps?'],
+ ['六位數字能把位置縮小到多近？','How precisely can six figures locate a point?'],
+ ['圖上 1 厘米，實地有多遠？','How far does one map centimetre take you?'],
+ ['彎彎曲曲的一條路，要走多遠？','How long is a route that keeps turning?'],
+ ['由 A 望向 B，應該朝哪個方向？','Which way should you face to look from A to B?'],
+ ['池塘的邊界不規則，可以怎樣量度？','How can you measure a pond with an irregular edge?'],
+ ['眼前的山脊會擋住視線嗎？','Does the ridge ahead block the view?']
+];
+const HOME_BASE=[[123,247],[619,157]];
+const H={ends:HOME_BASE.map(v=>[...v]),shift:0,endpoint:0,drawing:false,raf:0,drag:null};
+function islandHeight(x,z){
+ const peak=(cx,cz,wx,wz)=>Math.exp(-((x-cx)*(x-cx)/(wx*wx)+(z-cz)*(z-cz)/(wz*wz)));
+ const left=470*peak(-.36,-.17,.37,.45);
+ const right=394*peak(.34,.02,.36,.38);
+ const spur=151*peak(-.51,.40,.48,.20)+114*peak(.55,-.37,.37,.34);
+ const base=130*peak(-.04,-.05,.87,.61)+53*peak(.93,.73,.27,.25);
+ const valley=62*peak(-.02,.37,.14,.40)+61*peak(-.59,-.60,.14,.35);
+ const folds=(Math.sin(x*25+z*13)+Math.sin(z*30-9*x))*8*peak(.0,.0,1.0,.73);
+ return left+right+spur+base-valley+folds-54;
+}
+const heightAt=([x,y])=>Math.max(0,islandHeight(x/360-1,y/200-1));
+const distMap=(a,b)=>dist(a,b)*2400/720;
+function prepareIsland(){
+ if(H.drawing)return;
+ const canvas=$('heroRaster'),ctx=canvas.getContext('2d');
+ if(!ctx)return;
+ const w=canvas.width,h=canvas.height,buffer=ctx.createImageData(w,h),pixels=buffer.data;
+ const palette=[
+  [-70,[16,59,68]],[-26,[31,86,94]],[-1,[76,130,131]],[0,[173,189,145]],
+  [72,[160,177,128]],[160,[173,184,135]],[246,[189,188,140]],
+  [330,[205,192,147]],[425,[222,199,160]],[540,[234,214,177]],[680,[245,227,195]]
+ ];
+ for(let j=0;j<h;j++){
+  const z=j/(h-1)*2-1;
+  for(let i=0;i<w;i++){
+   const x=i/(w-1)*2-1,a=islandHeight(x,z);
+   const ex=islandHeight(x+.004,z)-a,ez=islandHeight(x,z+.004)-a;
+   const shade=clamp((ex+ez*.9)*6,-26,25);
+   const grain=((i*43+j*111+(i^j)*17)%17-8)*.26;
+   const tick=a>=0?a%40:18+Math.max(0,-a)%22;
+   const band=Math.min(tick,40-tick);
+   const thickness=Math.max(.45,Math.hypot(ex,ez)*.72);
+   const contour=a>=0?Math.max(0,1-band/thickness)*(a%200<8||a%200>192?.70:.47):Math.abs(a+22)<.65||Math.abs(a+49)<.6?.18:0;
+   let p=1;while(p<palette.length-1&&a>palette[p][0])p++;
+   const [lo,C]=palette[p-1],[hi,D]=palette[p],blend=clamp((a-lo)/(hi-lo),0,1);
+   const offset=(j*w+i)*4;
+   for(let c=0;c<3;c++){
+    const ink=a>=0?[110,74,45][c]:[182,213,198][c];
+    const colour=mix(C[c],D[c],blend)+(a>=0?shade:shade*.2)+grain;
+    pixels[offset+c]=mix(colour,ink,contour);
+   }
+   pixels[offset+3]=255;
+  }
+ }
+ ctx.putImageData(buffer,0,0);
+ H.drawing=true;
+}
+function heroPlot(){
+ const [a,b]=H.ends,len=distMap(a,b);
+ const arr=seq(113).map(i=>heightAt([mix(a[0],b[0],i/112),mix(a[1],b[1],i/112)]));
+ const hi=Math.max(...arr), highIndex=arr.indexOf(hi), max=600;
+ const x=i=>43+i*326/112,y=z=>166-z/max*129;
+ let graph=rect(0,0,390,216,'fill="#fff"');
+ for(let i=0;i<=3;i++){
+  const Y=y(i*200);
+  graph+=line(43,Y,369,Y,'stroke="#dde5df" stroke-width="1"')+label(37,Y+4,i*200,11,'end');
+ }
+ const route=arr.map((h,i)=>[x(i),y(h)]);
+ graph+=polygon([[43,166],...route,[369,166]],'fill="#e1eadc"')+poly(route,'fill="none" stroke="#286450" stroke-width="2.6" stroke-linejoin="round"')+
+  line(43,166,369,166,'stroke="#84978b"')+line(43,37,43,166,'stroke="#84978b"')+
+  label(43,22,t('height')+' ('+t('meter')+')',12,'start')+
+  label(43,187,'A',13)+label(207,187,fmt(len/2,0),11)+label(369,187,'B',13)+label(369,208,t('distance')+' ('+t('meter')+')',11,'end')+
+  circle(x(highIndex),y(hi),4.4,'fill="#286450" stroke="white" stroke-width="1.5"');
+ $('heroProfile').innerHTML=graph;
+ $('heroProfile').setAttribute('aria-label',tr('A 至 B 橫切面，最高點 '+fmt(hi,0)+' 米','A to B cross section, highest point '+fmt(hi,0)+' m'));
+ $('heroLength').textContent=fmt(len,0)+' '+t('meter');
+ $('heroHigh').textContent=fmt(hi,0)+' '+t('meter');
+}
+function contourLabels(){
+ const positions=[];
+ for(const [alt,y,desired] of [[400,123,290],[320,219,499]]){
+  const intersections=[];
+  for(let x=45;x<676;x+=3){
+   const a=heightAt([x,y])-alt,b=heightAt([x+3,y])-alt;
+   if(a*b<=0&&a!==b)intersections.push(x-3*a/(b-a));
+  }
+  if(intersections.length){
+   const x=intersections.reduce((a,b)=>Math.abs(a-desired)<Math.abs(b-desired)?a:b);
+   positions.push([x,y,alt]);
+  }
+ }
+ return positions;
+}
+const TINT_LABELS=contourLabels();
+function drawHero(){
+ if($('home').hidden)return;
+ const [a,b]=H.ends;
+ const lattice=(stroke)=>seq(9).map(i=>line(i*90,0,i*90,400,stroke)).join('')+seq(6).map(i=>line(0,i*80,720,i*80,stroke)).join('');
+ let body=lattice('stroke="#e1ead8" stroke-opacity=".22" stroke-width=".8"')+
+  line(...a,...b,'stroke="#21302d" stroke-width="7" stroke-opacity=".52"')+
+  line(...a,...b,'stroke="#fefcf0" stroke-width="2.5" stroke-dasharray="7 4"')+
+  line(...a,...b,'stroke="transparent" stroke-width="28" data-end="line"');
+ [a,b].forEach(([x,y],i)=>{
+  body+=circle(x,y,20,'fill="#0b605c" stroke="#fff9ee" stroke-width="2.1" data-end="'+i+'"')+
+   label(x,y+5.5,i?'B':'A',16,'middle','font-weight="750" style="fill:white;stroke:none"');
+ });
+ body+=path('M675 37l-7 19 7-4 7 4Z','fill="white"')+label(675,29,t('north'),14)+
+  label(606,355,tr('海灣','Bay'),16,'start','font-weight="620"')+
+  TINT_LABELS.map(([x,y,a])=>label(x,y,a,13)).join('')+
+  line(34,370,154,370,'stroke="#112f36" stroke-width="6"')+line(34,370,154,370,'stroke="#fff9ed" stroke-width="2"')+
+  label(34,391,'0',12)+label(154,391,'400 '+t('meter'),12);
+ $('heroOverlay').innerHTML=body;
+ heroPlot();
+}
+function requestHero(){
+ if(!H.raf)H.raf=requestAnimationFrame(()=>{H.raf=0;drawHero();});
+}
+function transformHero(e){
+ const svg=$('heroOverlay'),p=svg.createSVGPoint();
+ p.x=e.clientX;p.y=e.clientY;
+ const v=p.matrixTransform(svg.getScreenCTM().inverse());
+ return [v.x,v.y];
+}
+function moveWhole(ends,dx,dy){
+ const xs=ends.map(v=>v[0]),ys=ends.map(v=>v[1]);
+ const x=clamp(dx,24-Math.min(...xs),696-Math.max(...xs)),y=clamp(dy,29-Math.min(...ys),372-Math.max(...ys));
+ return ends.map(v=>[v[0]+x,v[1]+y]);
+}
+function thumb(i){
+ const bg=rect(0,0,330,116,'fill="#f0f3ed"');
+ const soil='stroke="#ab7650" stroke-width="1.15" fill="none"';
+ const grid=seq(12).map(j=>line(j*30,0,j*30,116,'stroke="#d9e3da"')).join('')+seq(5).map(j=>line(0,j*29,330,j*29,'stroke="#d9e3da"')).join('');
+ let body=bg+grid;
+ if(i===0){
+  body+=path('M0 66Q101 44 175 70T330 49V116H0Z','fill="#cae3e1" stroke="#6b9f9e"')+
+   path('M0 49Q100 19 191 42T330 33','fill="none" stroke="#c49b6a" stroke-width="8"')+
+   iconAt('clinic',1,102,48,1.33)+iconAt('station',1,231,51,1.4);
+ }else if(i===1){
+  body+=rect(120,29,60,58,'fill="#e0eab9" stroke="#47765b" stroke-width="1.7"')+
+   seq(10).map(j=>line(120+j*6,29,120+j*6,87,'stroke="#99b292" stroke-width=".7"')+line(120,29+j*5.8,180,29+j*5.8,'stroke="#99b292" stroke-width=".7"')).join('')+
+   dot([156,53],'P')+label(38,99,'23',12)+label(294,25,'47',12);
+ }else if(i===2){
+  body+=linearBar(55,56,48,100,4)+rulerSvg(53,78,4,50);
+ }else if(i===3){
+  body+=poly([[31,78],[72,49],[111,69],[157,41],[206,52],[242,31],[285,54]],'fill="none" stroke="#a56c3b" stroke-width="4"')+
+   line(31,78,285,54,'stroke="#34705c" stroke-dasharray="6 4" stroke-width="1.7"')+dot([31,78],'X')+dot([285,54],'Y');
+ }else if(i===4){
+  body+=circle(165,59,42,'fill="#fdfcf4" stroke="#527b67" stroke-width="1.6"')+
+   line(165,17,165,101,'stroke="#9cae9c"')+line(123,59,207,59,'stroke="#9cae9c"')+label(165,14,t('north'),11)+
+   polygon([[157,66],[190,35],[176,68],[140,87]],'fill="#387868" stroke="#1b5649"')+circle(165,59,3,'fill="#fff"');
+ }else if(i===5){
+  body+=polygon([[89,53],[128,23],[176,33],[193,24],[232,53],[224,83],[184,92],[140,85],[111,92]],'fill="#a9d2dc" stroke="#568f9c"')+grid+
+   rect(150,29,30,29,'fill="#a4c88e" stroke="#56794f"')+rect(210,58,30,29,'fill="#eac379" stroke="#9e7938"');
+ }else{
+  body+=seq(7).map(j=>path('M'+(21+j*13)+' 78 Q'+(38+j*7)+' '+(8+j*4)+' '+(99+j*9)+' '+(22+j*4)+' T'+(193-j*5)+' '+(81-j*2)+' T'+(21+j*13)+' 78Z',soil)).join('')+
+   path('M175 89 L218 78 Q243 36 263 49 T315 88V100H175Z','fill="#d8e6d3" stroke="#47775a" stroke-width="1.6"')+
+   line(184,75,279,75,'stroke="#2a7761" stroke-dasharray="5 3"');
+ }
+ return `<svg viewBox="0 0 330 116" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${body}</svg>`;
+}
+const sourcesHTML=()=>`<span>${tr('教材依據：牛津《高中活學地理：地理技能》中英文版','Textbook: Oxford Senior Secondary Exploring Geography, Geographical Skills')}</span>
+ <a target="_blank" rel="noopener" href="https://www.landsd.gov.hk/doc/en/mapping/paper-map/legend/HM20C_Legend.pdf">${tr('地政總署','Lands Department')} HM20C</a>
+ <a target="_blank" rel="noopener" href="https://www.landsd.gov.hk/doc/en/mapping/paper-map/legend/HP5C_Legend.pdf">HP5CL</a>`;
+function renderHome(){
+ $('heroTitle').textContent=tr('從地圖讀懂地形','Read the shape of the land.');
+ $('heroLead').textContent=tr('拖動地圖上的 A、B，看看同一片山地如何變成一條橫切面。再循七課練習讀圖。','Drag A and B to see how the lay of the land becomes a cross section. Then learn to read maps in seven hands-on lessons.');
+ $('heroStart').textContent=tr('開始學習','Start learning');
+ $('heroProfileTitle').textContent=tr('A–B 橫切面','A–B cross section');
+ $('heroMapHint').textContent=tr('拖動端點或用滑桿平移剖線。','Drag the endpoints or use the slider to shift the transect.');
+ $('heroOverlay').setAttribute('aria-label',tr('等高線示意地圖。按 A 或 B 選擇端點，再按方向鍵移動。','Illustrative contour map. Press A or B to select an endpoint, then use the arrow keys to move it.'));
+ $('heroMapBadge').textContent=tr('垂直間距 40 米','Contour interval 40 m');
+ $('heroLengthLabel').textContent=t('distance');
+ $('heroHighLabel').textContent=tr('剖線最高點','High point on transect');
+ $('heroReset').textContent=tr('重設剖線','Reset transect');
+ $('heroShiftLabel').textContent=tr('平移剖線','Shift transect');
+ $('heroLegend').textContent=tr('示意地形 · 高度由海平面起計','Illustrative terrain · Heights above sea level');
+ $('catalogueTitle').textContent=tr('七項地圖閱讀技能','Seven map reading skills');
+ $('catalogueLead').textContent=tr('選一課，從地圖上的一個問題開始。','Start with a question on the map.');
+ $('lessonCards').innerHTML=MODULES.map((m,i)=>`<button type="button" class="lessonCard" data-do="mod${i}"><span class="lessonNumber">${tr('第 '+(i+1)+' 課','Lesson '+(i+1))}</span><h3>${esc(tx(m[0]))}</h3><p>${esc(tx(QUESTIONS[i]))}</p>${thumb(i)}<span class="enterLesson">${tr('進入課堂','Open lesson')}</span></button>`).join('');
+ $('homeFoot').innerHTML=sourcesHTML();
+ prepareIsland();drawHero();
+}
+function resetHero(){H.ends=HOME_BASE.map(v=>[...v]);H.shift=0;$('heroShift').value=0;requestHero();}
+function setupHome(){
+ const svg=$('heroOverlay');
+ svg.setAttribute('tabindex','0');
+ svg.setAttribute('role','application');
+ svg.addEventListener('pointerdown',e=>{
+  if(e.button!==0||H.drag)return;
+  const target=e.target.dataset.end;
+  if(target===undefined)return;
+  e.preventDefault();svg.setPointerCapture(e.pointerId);
+  H.drag={target,p:transformHero(e),ends:H.ends.map(v=>[...v]),id:e.pointerId};
+ });
+ svg.addEventListener('pointermove',e=>{
+  const d=H.drag;if(!d||d.id!==e.pointerId)return;
+  const p=transformHero(e),dx=p[0]-d.p[0],dy=p[1]-d.p[1];
+  if(d.target==='line')H.ends=moveWhole(d.ends,dx,dy);
+  else{
+   const i=+d.target;
+   const pt=[clamp(d.ends[i][0]+dx,24,696),clamp(d.ends[i][1]+dy,29,372)];
+   if(dist(pt,d.ends[1-i])>=44)H.ends[i]=pt;
+  }
+  H.shift=0;$('heroShift').value=0;requestHero();
+ });
+ for(const evt of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(evt,e=>{if(H.drag?.id===e.pointerId)H.drag=null;});
+ svg.addEventListener('keydown',e=>{
+  if(e.key.toLowerCase()==='a'||e.key.toLowerCase()==='b'){H.endpoint=e.key.toLowerCase()==='a'?0:1;return;}
+  const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  const v=dirs[e.key];if(!v)return;
+  e.preventDefault();const p=H.ends[H.endpoint],n=e.shiftKey?2:11;
+  const pt=[clamp(p[0]+n*v[0],24,696),clamp(p[1]+n*v[1],29,372)];
+  if(dist(pt,H.ends[1-H.endpoint])>=44){H.ends[H.endpoint]=pt;requestHero();}
+ });
+ $('heroShift').addEventListener('input',e=>{
+  const amount=+e.target.value;
+  H.ends=moveWhole(H.ends,0,amount-H.shift);
+  H.shift=amount;requestHero();
+ });
+}
+
 // WebGL 引擎：每張高度圖有 n × n 個頂點；等高線、剖面切片與網格使用相同座標。
 const Terrain3D=(()=>{
  let stage, renderer, scene, world, surface, ink, slice, observer, camera;
- let settings, key, raf=0,isFallback=false, auto=false, last, yaw=.78,pitch=.99,distance=4.12;
+ let settings, key,sliceKey, raf=0,isFallback=false, auto=false, last, yaw=.78,pitch=.99,distance=4.12;
  const contacts=new Map();
  const FALLBACK=()=>tr('此瀏覽器未能啟用 WebGL。請切換至 2D 等高線及橫切面。','WebGL could not be enabled. Switch to the 2D contours and cross section.');
  function orbit(){
@@ -1741,7 +2344,7 @@ const Terrain3D=(()=>{
   observer?.disconnect();observer=null;
   clean(scene);
   if(renderer){renderer.dispose();renderer.forceContextLoss();}
-  stage=renderer=scene=world=surface=ink=slice=camera=settings=key=null;
+  stage=renderer=scene=world=surface=ink=slice=camera=settings=key=sliceKey=null;
   isFallback=false;contacts.clear();
  }
  function fallback(){
@@ -1759,7 +2362,16 @@ const Terrain3D=(()=>{
   renderer.setClearColor(0xeaf0e5);
   renderer.outputColorSpace=T.SRGBColorSpace;
   stage.replaceChildren(renderer.domElement);
-  renderer.domElement.setAttribute('aria-hidden','true');
+  renderer.domElement.setAttribute('tabindex','0');
+  renderer.domElement.setAttribute('role','application');
+  renderer.domElement.addEventListener('keydown',e=>{
+   const dx={ArrowLeft:-1,ArrowRight:1}[e.key],dy={ArrowUp:-1,ArrowDown:1}[e.key];
+   if(dx)yaw+=dx*.14;
+   else if(dy)pitch=clamp(pitch+dy*.11,.12,1.52);
+   else if(e.key==='+'||e.key==='='||e.key==='-')distance=clamp(distance*(e.key==='-'?1.12:.9),1.55,8);
+   else return;
+   e.preventDefault();request();
+  });
   renderer.domElement.addEventListener('webglcontextlost',e=>{
    e.preventDefault();
    if(!stage?.contains(e.target))return;
@@ -1796,8 +2408,8 @@ const Terrain3D=(()=>{
  }
  function graph(options){
   const T=window.THREE,n=options.res,sample=options.sample, factor=2/1800;
-  clean(surface);clean(ink);clean(slice);
-  if(surface)world.remove(surface,ink,slice);
+  clean(surface);clean(ink);
+  if(surface)world.remove(surface,ink);
   const geo=new T.PlaneGeometry(2,2,n-1,n-1);geo.rotateX(-Math.PI/2);
   const positions=geo.getAttribute('position'), colors=new Float32Array(n*n*3);
   const palette=[0x88aa83,0x9bb381,0xb8ba88,0xc9b584,0xc9a17b,0xcbb393].map(col=>new T.Color(col));
@@ -1819,10 +2431,14 @@ const Terrain3D=(()=>{
   const ig=new T.BufferGeometry();ig.setAttribute('position',new T.Float32BufferAttribute(coords,3));
   ink=new T.LineSegments(ig,new T.LineBasicMaterial({color:0x674b32,opacity:.66,transparent:true}));
   world.add(ink);
+ }
+ function updateSlice(options){
+  const T=window.THREE,sample=options.sample,factor=2/1800;
+  if(slice){clean(slice);world.remove(slice);}
   slice=new T.Group();
   const profile=[], sheet=[];
   for(let i=0;i<=180;i++){
-   const v=mix(-.88,.88,i/180),x=options.cross?0:v,z=options.cross?v:0,y=sample(x,z)*factor;
+   const [a,b]=options.ends,x=mix(a[0],b[0],i/180),z=mix(a[1],b[1],i/180),y=Math.max(0,sample(x,z))*factor;
    profile.push(new T.Vector3(x,y+.009,z));
    if(i>0){
     const p=profile[i-1];sheet.push(p.x,.002,p.z,p.x,p.y,p.z,x,y,z,p.x,.002,p.z,x,y,z,x,.002,z);
@@ -1843,9 +2459,12 @@ const Terrain3D=(()=>{
    if(stage!==node){dispose();build(node);}
    if(isFallback){fallback();return;}
    stage.setAttribute('aria-label',tr('3D 地形檢視器','3D terrain viewer'));
+   renderer.domElement.setAttribute('aria-label',tr('3D 地形，可用方向鍵旋轉，+ 或 − 縮放','3D terrain. Rotate with arrow keys and zoom with + or −.'));
    stage.querySelector('.orbitNote').textContent=tr('拖動旋轉 · 滾輪／雙指縮放','Drag to orbit · Scroll or pinch to zoom')+'   ·   '+options.res+' × '+options.res+'   ·   V.E. '+fmt(options.ve,1)+'×';
    const nextKey=options.key+'-'+options.res;
    if(key!==nextKey){graph(options);key=nextKey;}
+   const nextSlice=nextKey+':'+options.ends.flat().map(n=>n.toFixed(5)).join(':');
+   if(sliceKey!==nextSlice){updateSlice(options);sliceKey=nextSlice;}
    settings=options;world.scale.y=options.ve;ink.visible=options.overlay;slice.visible=options.section;request();
   },
   camera(value){
@@ -1857,6 +2476,7 @@ const Terrain3D=(()=>{
  };
 })();
 const controllers=[signsCtl,gridCtl,scaleCtl,distanceCtl,dirCtl,areaCtl,reliefCtl];
+setupHome();
 render();
 
 </script>
